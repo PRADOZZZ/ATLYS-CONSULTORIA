@@ -1,0 +1,151 @@
+/* =========================================================
+   ATLYS — recursos interativos
+   - "Me ligue": formulário curto (nome + telefone), mesmo fluxo dos outros formulários
+   - Jornada interativa: clicar na etapa mostra o que a Atlys faz e o que você recebe
+   - Comparador de tipos de plano (sem preços)
+   - Checklist "Sua fatura tem esses problemas?"
+   Carregado ANTES do app.js: o formulário "Me ligue" já existe quando o app.js
+   liga a validação, o anti-robô (honeypot) e o envio pelo WhatsApp.
+   ========================================================= */
+(function(){
+  'use strict';
+  const EN=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
+  const T=(pt,en)=>EN?en:pt;
+  const BASE=window.ATLYS_BASE||'';
+  const WA=(window.ATLYS_CONFIG&&window.ATLYS_CONFIG.whatsapp)||'5511941451956';
+  const waLink=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const el=(tag,attrs,html)=>{const e=document.createElement(tag);if(attrs)Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(html!=null)e.innerHTML=html;return e};
+  const ICO_PHONE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
+
+  /* ---------- 1. Me ligue ---------- */
+  if(document.body&&!$('#callbackDialog')&&$('.footer-contact')){
+    const d=el('dialog',{id:'callbackDialog',class:'cb-dialog','aria-labelledby':'cbTitle'});
+    d.innerHTML='<div class="cb-head"><span class="cb-ico">'+ICO_PHONE+'</span><div><h2 id="cbTitle">'+T('A Atlys liga para você','Atlys will call you')+'</h2><p>'+T('Deixe nome e telefone. Um consultor retorna em horário comercial.','Leave your name and phone number. A consultant will call you back during business hours.')+'</p></div><button type="button" class="cb-close" data-cb-close aria-label="'+T('Fechar','Close')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'+
+      '<form class="form-grid cb-form" data-whatsapp>'+
+      '<label class="sr-only" for="cb-nome">'+T('Nome','Name')+'</label><input class="input full" id="cb-nome" name="Nome" placeholder="'+T('Nome','Name')+'" required autocomplete="name">'+
+      '<label class="sr-only" for="cb-tel">'+T('Telefone','Phone')+'</label><input class="input full" id="cb-tel" name="Telefone" placeholder="'+T('Telefone com DDD','Phone with area code')+'" required autocomplete="tel" inputmode="tel">'+
+      '<input type="hidden" name="Assunto" value="'+T('Pedido de ligação (Me ligue)','Callback request (Call me)')+'">'+
+      '<label class="consent full"><input type="checkbox" name="Consentimento" value="Sim" required> <span>'+T('Li o <a href="'+BASE+'privacidade.html" target="_blank">Aviso de Privacidade</a> e autorizo o contato.','I have read the <a href="'+BASE+'privacidade.html" target="_blank" hreflang="pt-BR">Privacy Notice</a> (in Portuguese) and agree to be contacted.')+'</span></label>'+
+      '<button class="btn primary full" type="submit">'+T('Pedir ligação','Request a call')+'</button></form>';
+    document.body.append(d);
+    const open=()=>{if(typeof d.showModal==='function'){if(!d.open)d.showModal()}else d.setAttribute('open','');setTimeout(()=>$('#cb-nome',d)?.focus(),30)};
+    const close=()=>{if(typeof d.close==='function'&&d.open)d.close();else d.removeAttribute('open')};
+    d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-cb-close]'))close()});
+    document.addEventListener('click',e=>{const b=e.target.closest('[data-callback]');if(b){e.preventDefault();open()}});
+    const btn=()=>{const b=el('button',{type:'button',class:'cb-trigger','data-callback':'','data-track':'me_ligue'});b.innerHTML='<span class="fc-ico">'+ICO_PHONE+'</span>'+T('Me ligue','Call me');return b};
+    $$('.footer-contact').forEach(p=>{const ref=p.querySelector('[data-social-links]');p.insertBefore(btn(),ref||null)});
+    $$('.contact-list').forEach(l=>{const b=btn();b.classList.add('cb-trigger-card');l.append(b)});
+    const mm=$('#mobileMenu');if(mm){const b=el('button',{type:'button',class:'mm-callback','data-callback':''},T('Me ligue','Call me'));const wa=mm.querySelector('.btn.primary');mm.insertBefore(b,wa||null)}
+  }
+
+  /* ---------- 2. Jornada interativa ---------- */
+  const STEPS={
+    'Diagnóstico':['Levanta contratos, faturas, linhas, links e aparelhos, e conversa com quem usa no dia a dia.','Um retrato do que a empresa contrata, usa e paga hoje.'],
+    'Análise técnica':['Compara consumo, cobertura e condições entre operadoras e aponta onde há ajuste.','Uma proposta comparada, com os pontos de atenção de cada opção.'],
+    'Comparação':['Compara planos, cobertura e condições entre operadoras a partir do uso real.','Opções lado a lado, com os pontos de atenção de cada uma.'],
+    'Implementação':['Conduz contratação, portabilidade, ativação e o contato com as operadoras.','Um único ponto de contato durante toda a troca.'],
+    'Contratação':['Organiza proposta, documentação e pedido junto à operadora.','Proposta clara e pedido acompanhado até a ativação.'],
+    'Monitoramento':['Confere as primeiras faturas e acompanha contratos, chamados e vencimentos.','Contrato e custos acompanhados depois da contratação.'],
+    'Acompanhamento':['Confere a ativação e as primeiras faturas e segue no pós-venda.','Alguém para chamar quando algo não sair como combinado.'],
+    'Assessment':['Reviews contracts, bills, lines, links and devices, and talks to the people who use them.','A clear picture of what the company contracts, uses and pays today.'],
+    'Technical review':['Compares usage, coverage and conditions across carriers and points out where to adjust.','A side-by-side proposal with the points of attention for each option.'],
+    'Implementation':['Handles contracting, number portability, activation and contact with carriers.','A single point of contact throughout the switch.'],
+    'Monitoring':['Checks the first bills and follows contracts, tickets and renewal dates.','Contract and costs followed up after signing.']
+  };
+  $$('.journey-steps').forEach((wrap,wi)=>{
+    const steps=$$('.step',wrap).filter(s=>STEPS[(s.querySelector('h3')||{}).textContent]);
+    if(steps.length<2)return;
+    const panel=el('div',{class:'journey-detail',id:'jd'+wi,role:'region','aria-live':'polite'});
+    wrap.after(panel);wrap.classList.add('is-interactive');
+    const show=i=>{
+      steps.forEach((s,j)=>{s.classList.toggle('is-active',i===j);s.setAttribute('aria-expanded',i===j?'true':'false')});
+      const t=steps[i].querySelector('h3').textContent,[faz,rec]=STEPS[t];
+      panel.innerHTML='<div class="jd-step">'+T('Etapa','Step')+' '+(i+1)+' '+T('de','of')+' '+steps.length+' · <strong>'+t+'</strong></div><div class="jd-cols"><div><span class="jd-label">'+T('O que a Atlys faz','What Atlys does')+'</span><p>'+faz+'</p></div><div><span class="jd-label">'+T('O que você recebe','What you get')+'</span><p>'+rec+'</p></div></div>';
+    };
+    steps.forEach((s,i)=>{
+      s.setAttribute('role','button');s.setAttribute('tabindex','0');s.setAttribute('aria-controls',panel.id);
+      s.addEventListener('click',()=>show(i));
+      s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:-1)+steps.length)%steps.length;steps[n].focus();show(n)}});
+    });
+    const hint=el('p',{class:'jd-hint'},T('Clique em uma etapa para ver os detalhes.','Click a step to see the details.'));
+    panel.before(hint);
+    show(0);
+  });
+
+  /* ---------- 3. Comparador de tipos de plano ---------- */
+  const pc=$('[data-plan-compare]');
+  if(pc){
+    const out=$('.pc-result',pc),cta=$('.pc-cta',pc),cols=$$('[data-plan]',pc);
+    const LABEL={individual:'franquia individual por linha',compartilhada:'franquia compartilhada',dados:'linhas só de dados para equipamentos'};
+    const upd=()=>{
+      const uso=($('input[name="pc-uso"]:checked',pc)||{}).value,eq=($('input[name="pc-eq"]:checked',pc)||{}).value;
+      if(!uso){out.textContent='Responda às perguntas para destacar a modalidade que costuma combinar com o seu perfil.';return}
+      const pick=[uso==='parecido'?'individual':'compartilhada'];if(eq==='sim')pick.push('dados');
+      cols.forEach(c=>c.classList.toggle('is-pick',pick.includes(c.dataset.plan)));
+      out.innerHTML='Pelo que você respondeu, costuma combinar: <strong>'+pick.map(p=>LABEL[p]).join(' + ')+'</strong>. A decisão final depende do consumo real e das regras de cada operadora.';
+      cta.href=waLink('Olá, usei o comparador de planos no site da Atlys.\nUso da equipe: '+(uso==='parecido'?'parecido entre as pessoas':'varia muito entre as pessoas')+'\nEquipamentos conectados: '+(eq==='sim'?'sim':'não')+'\nModalidade destacada: '+pick.map(p=>LABEL[p]).join(' + ')+'\nQuero comparar os planos da minha empresa.');
+    };
+    pc.addEventListener('change',upd);upd();
+  }
+
+  /* ---------- 4. Checklist da fatura ---------- */
+  const fc=$('[data-bill-check]');
+  if(fc){
+    const qs=$$('.bc-q',fc),count=$('.bc-count',fc),bar=$('.bc-bar span',fc),msg=$('.bc-msg',fc),cta=$('.bc-cta',fc);
+    const upd=()=>{
+      const yes=qs.filter(q=>q.querySelector('input[value="sim"]:checked'));const answered=qs.filter(q=>q.querySelector('input:checked')).length;
+      count.textContent=yes.length+' de '+qs.length;bar.style.transform='scaleX('+(yes.length/qs.length)+')';
+      msg.textContent=!answered?'Marque sim ou não em cada pergunta.':yes.length===0?'Nenhum sinal marcado até aqui. Ainda assim, vale conferir a fatura com calma uma vez por ano.':yes.length<=2?'Alguns pontos merecem atenção. Uma análise da fatura mostra se há ajuste a fazer.':'Vários pontos indicam que a fatura merece uma análise. Envie para a Atlys olhar com você.';
+      const items=yes.map(q=>'- '+q.querySelector('legend').textContent.trim()).join('\n');
+      cta.href=waLink('Olá, fiz o checklist da fatura no site da Atlys e marquei '+yes.length+' de '+qs.length+' sinais'+(items?':\n'+items:'.')+'\nQuero enviar a fatura para uma análise gratuita.');
+    };
+    fc.addEventListener('change',upd);upd();
+  }
+})();
+
+/* ---------- Envio de leads: e-mail (Formspree/Web3Forms) e planilha (Google Apps Script) ----------
+   Desligado enquanto leadEndpoint/sheetEndpoint estiverem vazios em site-config.js.
+   O WhatsApp continua sendo o caminho padrão e o plano B se o e-mail falhar. */
+(function(){
+  'use strict';
+  const C=window.ATLYS_CONFIG||{};
+  const EN=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;const T=(pt,en)=>EN?en:pt;
+  const okUrl=(u,hosts)=>{try{const x=new URL(u);return x.protocol==='https:'&&hosts.some(h=>x.hostname===h||x.hostname.endsWith('.'+h))}catch(e){return false}};
+  const isSameOrigin=u=>{try{return new URL(u,location.href).origin===location.origin}catch(e){return false}};
+  const lead=okUrl(C.leadEndpoint,['formspree.io','api.web3forms.com'])||(C.leadEndpoint&&C.leadEndpoint.charAt(0)==='/'&&isSameOrigin(C.leadEndpoint))?C.leadEndpoint:'';
+  const sheet=okUrl(C.sheetEndpoint,['script.google.com'])?C.sheetEndpoint:'';
+  const payload=(entries,extra)=>{
+    const o={data:new Date().toISOString(),pagina:location.pathname,idioma:EN?'en':'pt-BR'};
+    try{o.origem=sessionStorage.getItem('atlys-landing')||'';Object.assign(o,JSON.parse(sessionStorage.getItem('atlys-utm')||'{}'))}catch(e){}
+    entries.forEach(([k,v])=>{if(k!=='website')o[k]=String(v).slice(0,2000)});
+    o.servico=o.Assunto||o.servico||(document.querySelector('h1')||{}).textContent||'';
+    return Object.assign(o,extra||{});
+  };
+  window.ATLYS_LEAD={
+    emailOn:()=>!!lead,
+    log:(entries,extra)=>{if(!sheet)return;try{fetch(sheet,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload(entries,extra))}).catch(()=>{})}catch(e){}},
+    send:(entries,waUrl,feedback)=>{
+      const body=payload(entries);
+      if(/web3forms/.test(lead)){body.access_key=C.leadAccessKey||'';body.subject='Novo contato pelo site — '+(body.servico||'Atlys');body.from_name='Site Atlys'}
+      const ctl='AbortController' in window?new AbortController():null;const tm=setTimeout(()=>ctl&&ctl.abort(),9000);
+      feedback.textContent=T('Enviando…','Sending…');feedback.dataset.state='';
+      const waA=()=>{const a=document.createElement('a');a.href=waUrl;a.target='_blank';a.rel='noopener';a.textContent=T('Abrir o WhatsApp','Open WhatsApp');return a};
+      fetch(lead,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined})
+        .then(r=>{clearTimeout(tm);if(!r.ok)throw new Error('http '+r.status);
+          feedback.textContent=T('Recebemos seus dados. A Atlys retorna em breve. Prefere falar agora? ','Thanks, we received your details. Atlys will get back to you soon. Prefer to talk now? ');feedback.append(waA());feedback.dataset.state='success';
+          if(window.dataLayer)window.dataLayer.push({event:'lead_email_ok'})})
+        .catch(()=>{clearTimeout(tm);
+          feedback.textContent=T('Não foi possível enviar por e-mail agora. Continue pelo WhatsApp: ','We could not send by e-mail right now. Please continue on WhatsApp: ');feedback.append(waA());feedback.dataset.state='error';
+          window.open(waUrl,'_blank','noopener,noreferrer')});
+    }
+  };
+})();
+
+/* ---------- PWA: registra o service worker (só em https ou localhost) ---------- */
+(function(){
+  if(!('serviceWorker' in navigator))return;
+  const secure=location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
+  if(!secure)return;
+  addEventListener('load',()=>{navigator.serviceWorker.register((window.ATLYS_BASE||'')+'sw.js',{scope:(window.ATLYS_BASE||'')||'./'}).catch(()=>{})});
+})();
