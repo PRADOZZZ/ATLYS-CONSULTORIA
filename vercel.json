@@ -1,0 +1,80 @@
+{
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), usb=(), payment=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'self'; form-action 'self' https://wa.me https://formspree.io https://api.web3forms.com; script-src 'self' 'sha256-Y/5+bkl3kZIBSTtTz79/DGqrOlSnquvA9ClpD1ytTIQ=' 'sha256-IyPdQyAwvkXIDU2JW+0lBpiiD3zMRlQh50iJgVz44W8=' 'sha256-sIVYdnIpp+zzBvBPOAj6GL9OinsTtlZsHBVLCyJkG74=' 'sha256-G4faaDdgKWC1r9WrcxVfNRDt8Y9sYl0kJGW5TrFc3dY=' 'sha256-Nnk5J3+GFDacxvzDFl6JjBdIaEM/VWs9kqTs6v6HFM0=' 'sha256-o56WtCYD/SBF6nBNJlbYb4CRfNKDFAkgbcKK632UXiQ=' 'sha256-r1HNcaZz70RTOCxwQdyLeAIu5Dl/VBILXpQpmFGewt0=' 'sha256-xQceOX/ESiZ1QatEGMzax9u0Yqwjg9378T98AhPcKF4=' 'sha256-qRzGJyHlZoeBNBIT01J3OzVpd4Ts0ULjD24hESmhrSU=' 'sha256-2xtuI1+VFcBOyimKRKDlJdSUpXk6e4hRhZJRcZH2hsE=' 'sha256-zAvdMKHbq0wMe51M1qg+ZE366WV0eLvIQEzSCcPr1zU=' 'sha256-X3UxPbpdK6F7qH6RfnM2rbmdLsdOFruUl8z8Qx/52ok=' 'sha256-IWO7BTmN1h96lbUWgYETN/3Yf674kl2lfkJPH3koKw4=' 'sha256-mYjfo8x82D6aojQj8cJ/g9IyXxE18N+IHJgFMq7FUG4=' 'sha256-fqMo2VVWR/VHNimlnRZh6urISj311eD7FJvXLw0g6NI=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://viacep.com.br https://brasilapi.com.br https://formspree.io https://api.web3forms.com https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://www.google.com https://maps.google.com; upgrade-insecure-requests"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        },
+        {
+          "key": "X-Permitted-Cross-Domain-Policies",
+          "value": "none"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
+      ]
+    },
+    {
+      "source": "/health.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/health",
+      "destination": "/health.json"
+    }
+  ]
+}
