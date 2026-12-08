@@ -307,3 +307,14 @@ Cada item do roteiro do cliente foi conferido contra o ZIP, com teste automátic
   - telefonia móvel 99/97→100 após ajuste de contraste;
   - cookies 100/100/100/100;
   - aparelhos 100/100/96/100 (imagens externas bloqueadas no teste).
+
+
+## Rodada 10 (08/12/2026): planos por operadora
+- Nova seção "Planos" em `telefonia-movel.html` (`#planos`), com abas Vivo, Claro e TIM. Cada aba tem cards em carrossel com setas e rolagem por toque. Links diretos: `#planos-vivo`, `#planos-claro`, `#planos-tim`.
+- 21 cards: Vivo (4), Claro (6), TIM portabilidade (3: 21, 40 e 70 GB) e portfólio TIM (8). Ofertas de portabilidade com selo próprio (Vivo 10 GB "Exclusivo portabilidade", Vivo 100 GB "+20 GB na portabilidade", grupo "Ofertas portabilidade" da TIM).
+- Aviso em destaque: condições exclusivas para novos clientes, linhas novas e portabilidade. Renovação e renegociação com a mesma operadora recebem proposta após análise do contrato.
+- Nota de valores sujeitos a alteração, validade das ofertas TIM (04/01/2027) e restrição de voz em PR e SC no portfólio TIM.
+- Cada card tem "Quero este plano", que abre o WhatsApp com operadora, plano e preço preenchidos.
+- Botão do topo da página agora leva aos planos.
+- Espaço reservado em `internet-fibra.html` para a tabela de internet fixa, usando o mesmo componente.
+- Acessível por teclado (setas entre abas), respeita movimento reduzido, sem animação em loop.

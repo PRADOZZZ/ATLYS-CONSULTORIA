@@ -149,3 +149,20 @@
   if(!secure)return;
   addEventListener('load',()=>{navigator.serviceWorker.register((window.ATLYS_BASE||'')+'sw.js',{scope:(window.ATLYS_BASE||'')||'./'}).catch(()=>{})});
 })();
+
+/* ---------- Planos por operadora: abas e carrossel ---------- */
+(function(){
+  const box=document.getElementById('planos');if(!box)return;
+  const tabs=[...box.querySelectorAll('[role=tab]')],panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+  const show=(i,focus)=>{tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j?'true':'false');t.tabIndex=i===j?0:-1;panels[j].hidden=i!==j});if(focus)tabs[i].focus();panels[i].querySelectorAll('.pl-track').forEach(upd)};
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show((i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length,true)}})});
+  const upd=tr=>{const g=tr.closest('.pl-group');if(!g)return;const p=g.querySelector('.pl-prev'),n=g.querySelector('.pl-next');if(!p)return;p.disabled=tr.scrollLeft<=4;n.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;g.querySelector('.pl-nav').hidden=tr.scrollWidth<=tr.clientWidth+4};
+  box.querySelectorAll('.pl-group').forEach(g=>{
+    const tr=g.querySelector('.pl-track');if(!tr)return;
+    const step=dir=>{const c=tr.querySelector('.pl-card');const w=c?c.getBoundingClientRect().width+16:tr.clientWidth;tr.scrollBy({left:dir*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+    g.querySelector('.pl-prev')?.addEventListener('click',()=>step(-1));g.querySelector('.pl-next')?.addEventListener('click',()=>step(1));
+    tr.addEventListener('scroll',()=>upd(tr),{passive:true});addEventListener('resize',()=>upd(tr));
+  });
+  /* abre a aba pelo link: telefonia-movel.html#planos-tim */
+  const m=/#planos-(vivo|claro|tim)/.exec(location.hash);show(m?['vivo','claro','tim'].indexOf(m[1]):0);
+})();
