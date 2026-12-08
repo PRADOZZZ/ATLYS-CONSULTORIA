@@ -1244,3 +1244,5 @@ h1,h2,h3,.btn,input,select,textarea,table,.price-line,.specs,.phone-meta,.sim-su
 @media(max-width:1100px){.pl-track{grid-auto-columns:minmax(250px,calc((100% - 2*16px)/3))}}
 @media(max-width:760px){.pl-track{grid-auto-columns:minmax(240px,78%)}.pl-tabs{display:flex;width:100%}.pl-tabs [role=tab]{flex:1;min-width:0}}
 @media(prefers-reduced-motion:reduce){.pl-track{scroll-behavior:auto}}
+.pl-consult{margin:auto 0 12px;padding-top:14px;border-top:1px solid var(--line);font-size:.86rem;font-weight:600;color:var(--navy-900,#0d2b52)}
+.pl-list{align-content:start}

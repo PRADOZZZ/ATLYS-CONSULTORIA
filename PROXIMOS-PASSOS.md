@@ -150,13 +150,7 @@ Referências: vercel.com/docs/domains/set-up-custom-domain · vercel.com/kb/guid
 16. **Planilha de leads** (opcional): planilha Google na conta da Atlys com o script instalado.
 17. **Monitoramento** (opcional): conta no UptimeRobot ou Better Stack.
 18. **Tabela de planos de internet fixa**: o componente já está pronto e há um espaço reservado em `internet-fibra.html` (comentário "ESPAÇO RESERVADO"). Basta enviar operadora, velocidade, preço e observações.
-19. **Confirmação dos planos móveis** (seção "Planos" em `telefonia-movel.html`): as imagens de origem dizem "material de uso interno". Confirmar que podem ir ao site público e conferir:
-    - TIM 40 GB (R$ 39,99) sai mais barato que TIM 30 GB (R$ 52,99);
-    - TIM 100 GB e 150 GB têm o mesmo preço (R$ 99,99);
-    - Vivo 100 GB: o total de 113 GB da imagem não fecha com 100 + 3 + 20 bônus, por isso o site mostra só os itens, sem o total;
-    - validade das ofertas TIM até 04/01/2027 (a imagem também cita "prazo reinput até 08/01/2027");
-    - Claro aparece como "exclusivo para incremento de linhas".
-    Para atualizar valores depois, é só editar os cards na seção `id="planos"` de `telefonia-movel.html`.
+19. **Planos móveis sem preço no site** (decisão de 08/12/2026, material de uso interno): os cards mostram franquia, bônus, apps e selos, com "Consultar condições" no WhatsApp. Validade TIM até 04/01/2027. Para atualizar, edite os cards na seção `id="planos"` de `telefonia-movel.html`.
 
 ## Depois de publicar
 - Testar o link no WhatsApp e no LinkedIn para ver a imagem de compartilhamento (se aparecer a antiga, use o Facebook Sharing Debugger para atualizar o cache).
