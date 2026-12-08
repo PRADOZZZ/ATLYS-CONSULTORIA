@@ -318,3 +318,5 @@ Cada item do roteiro do cliente foi conferido contra o ZIP, com teste automátic
 - Botão do topo da página agora leva aos planos.
 - Espaço reservado em `internet-fibra.html` para a tabela de internet fixa, usando o mesmo componente.
 - Acessível por teclado (setas entre abas), respeita movimento reduzido, sem animação em loop.
+
+- Ajuste (08/12/2026): preços removidos dos cards, porque o material é de uso interno. Cada card mostra "Valores e condições sob consulta" e o botão "Consultar condições" (WhatsApp sem preço na mensagem). Vivo 100 GB agora aparece como no material: 100 GB + 3 GB DAUTO, 113 GB no total, selo "+20 GB bônus portabilidade".
