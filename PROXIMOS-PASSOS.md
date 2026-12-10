@@ -149,7 +149,7 @@ Referências: vercel.com/docs/domains/set-up-custom-domain · vercel.com/kb/guid
 15. **Conta de formulário por e-mail** (opcional): Formspree ou Web3Forms, criada pela Atlys com o e-mail que vai receber os contatos.
 16. **Planilha de leads** (opcional): planilha Google na conta da Atlys com o script instalado.
 17. **Monitoramento** (opcional): conta no UptimeRobot ou Better Stack.
-18. **Tabela de planos de internet fixa**: o componente já está pronto e há um espaço reservado em `internet-fibra.html` (comentário "ESPAÇO RESERVADO"). Basta enviar operadora, velocidade, preço e observações.
+18. **Planos de internet fixa** (rodada 11, 10/12/2026): seção em `internet-fibra.html` (`id="planos-internet"`), sem preços, com TIM, Claro, Vivo e Algar. Conferir os textos dos cards. Para atualizar, edite os cards nessa seção. Os pedidos de viabilidade chegam pelo WhatsApp (ou pelo e-mail/planilha, se configurados).
 19. **Planos móveis sem preço no site** (decisão de 08/12/2026, material de uso interno): os cards mostram franquia, bônus, apps e selos, com "Consultar condições" no WhatsApp. Validade TIM até 04/01/2027. Para atualizar, edite os cards na seção `id="planos"` de `telefonia-movel.html`.
 
 ## Depois de publicar
