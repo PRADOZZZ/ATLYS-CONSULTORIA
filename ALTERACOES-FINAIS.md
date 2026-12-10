@@ -320,3 +320,14 @@ Cada item do roteiro do cliente foi conferido contra o ZIP, com teste automátic
 - Acessível por teclado (setas entre abas), respeita movimento reduzido, sem animação em loop.
 
 - Ajuste (08/12/2026): preços removidos dos cards, porque o material é de uso interno. Cada card mostra "Valores e condições sob consulta" e o botão "Consultar condições" (WhatsApp sem preço na mensagem). Vivo 100 GB agora aparece como no material: 100 GB + 3 GB DAUTO, 113 GB no total, selo "+20 GB bônus portabilidade".
+
+
+## Rodada 11 (10/12/2026): internet fixa e consulta de viabilidade
+- Nova seção "Planos por operadora" em `internet-fibra.html` (`#planos-internet`): abas TIM, Claro, Vivo e Algar, com 22 cards em carrossel ordenados por velocidade (100 Mega a 10 Giga). Sem preços (material de uso interno).
+- TIM Ultrafibra 1 Giga (válida até 05/01/2027); Claro Essencial dia a dia (400, 600, 800 Mega) e Gigavelocidades (1, 5, 10 Giga); Vivo Fibra 1P (400 Mega a 10 Giga); Algar PME (500, 700, 800 Mega, combo 800 Mega, 1 Giga e Link Essence 100 e 300 Mega).
+- Tabela "Compare por velocidade": mostra quais operadoras têm cada velocidade e abre a aba da operadora ao tocar. Links diretos: `#internet-tim`, `#internet-claro`, `#internet-vivo`, `#internet-algar`.
+- Aviso "Venda mediante consulta de viabilidade técnica" e nota de condições sujeitas a alteração.
+- Formulário de viabilidade em 3 etapas no fim da página (`#viabilidade`): endereço completo (CEP, rua, número, complemento, bairro, cidade, estado), operadora e plano de interesse, e contato. O CEP preenche rua, bairro, cidade e estado automaticamente. O botão de cada card já preenche a operadora e o plano.
+- Topo da página: "Consultar viabilidade do endereço" e "Ver planos por operadora".
+- Correção geral: o link "Me ligue" nos cartões de contato escuros ganhou contraste.
+- O script das abas agora serve as duas páginas (móvel e internet).
