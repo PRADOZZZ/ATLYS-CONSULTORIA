@@ -3,6 +3,9 @@
   'use strict';
   const forms=[...document.querySelectorAll('form[data-steps]')];
   if(!forms.length)return;
+  const SI={person:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',phone:'<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.5A8 8 0 1 1 21 12z"/>',pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',wifi:'<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01"/>',building:'<path d="M4 21V5l8-2v18M12 8h8v13M4 21h16"/>',mobile:'<rect x="7" y="2.5" width="10" height="19" rx="2"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',cart:'<path d="M3 4h2l2.5 11h10L20 7H6.5"/>',check:'<path d="m5 12 4 4 10-10"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'};
+  const SMAP=[[/voc|respons|you/i,'person'],[/contato|contact/i,'phone'],[/mensagem|message/i,'chat'],[/endere|address/i,'pin'],[/plano|plan/i,'wifi'],[/empresa|company/i,'building'],[/linha|line/i,'mobile'],[/opera/i,'gear'],[/pedido|order/i,'cart'],[/resultado|result/i,'check'],[/situa/i,'list']];
+  const stepIcon=t=>{const m=SMAP.find(([r])=>r.test(t));return '<svg viewBox="0 0 24 24" aria-hidden="true">'+SI[m?m[1]:'check']+'</svg>'};
   const fieldsOf=step=>[...step.querySelectorAll('input,select,textarea')].filter(el=>el.type!=='hidden'&&el.name!=='website'&&!el.disabled);
   const EN=(document.documentElement.lang||'').indexOf('en')===0;
   const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -16,7 +19,7 @@
 
     /* indicador de progresso */
     const prog=document.createElement('div');prog.className='step-progress full';
-    prog.innerHTML=`<p class="step-count" id="${id}-count" aria-live="polite"></p><ol class="step-dots">${steps.map((s,i)=>`<li data-i="${i}"><span class="sd-num" aria-hidden="true">${i+1}</span><span class="sd-label">${s.dataset.stepTitle||('Etapa '+(i+1))}</span></li>`).join('')}</ol><div class="step-bar" aria-hidden="true"><span></span></div>`;
+    prog.innerHTML=`<p class="step-count" id="${id}-count" aria-live="polite"></p><ol class="step-dots">${steps.map((s,i)=>`<li data-i="${i}"><span class="sd-num" aria-hidden="true">${stepIcon(s.dataset.stepTitle||'')}</span><span class="sd-label">${s.dataset.stepTitle||('Etapa '+(i+1))}</span></li>`).join('')}</ol><div class="step-bar" aria-hidden="true"><span></span></div>`;
     form.prepend(prog);
 
     /* botões Voltar / Continuar em cada etapa (o último mantém o botão de envio original) */

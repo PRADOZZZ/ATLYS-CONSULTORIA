@@ -61,7 +61,7 @@
     const show=i=>{
       steps.forEach((s,j)=>{s.classList.toggle('is-active',i===j);s.setAttribute('aria-expanded',i===j?'true':'false')});
       const t=steps[i].querySelector('h3').textContent,[faz,rec]=STEPS[t];
-      panel.innerHTML='<div class="jd-step">'+T('Etapa','Step')+' '+(i+1)+' '+T('de','of')+' '+steps.length+' · <strong>'+t+'</strong></div><div class="jd-cols"><div><span class="jd-label">'+T('O que a Atlys faz','What Atlys does')+'</span><p>'+faz+'</p></div><div><span class="jd-label">'+T('O que você recebe','What you get')+'</span><p>'+rec+'</p></div></div>';
+      panel.innerHTML='<div class="jd-step"><strong>'+t+'</strong></div><div class="jd-cols"><div><span class="jd-label">'+T('O que a Atlys faz','What Atlys does')+'</span><p>'+faz+'</p></div><div><span class="jd-label">'+T('O que você recebe','What you get')+'</span><p>'+rec+'</p></div></div>';
     };
     steps.forEach((s,i)=>{
       s.setAttribute('role','button');s.setAttribute('tabindex','0');s.setAttribute('aria-controls',panel.id);
@@ -194,4 +194,48 @@
     $('fx-op').value=a.dataset.fxOp;$('fx-plan').value=a.dataset.fxPlan||'';
     if(form.__goStep)form.__goStep(0,false);
   }));
+})();
+
+
+/* ---------- Cards de dúvida que viram ao toque ---------- */
+(function(){
+  document.querySelectorAll('.flip-inner').forEach(b=>{
+    const f=b.querySelector('.flip-front'),k=b.querySelector('.flip-back');
+    b.addEventListener('click',()=>{const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);b.closest('.flip-card').classList.toggle('is-flipped',on);f.setAttribute('aria-hidden',on);k.setAttribute('aria-hidden',!on)});
+  });
+})();
+
+/* ---------- Linha do tempo "Como a Atlys trabalha" ---------- */
+(function(){
+  document.querySelectorAll('[data-tl]').forEach(tl=>{
+    const tabs=[...tl.querySelectorAll('.tl-node')],panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls'))),fill=tl.querySelector('.tl-fill');
+    const show=(i,focus)=>{tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;t.classList.toggle('is-done',j<i);panels[j].hidden=!on});
+      if(fill)fill.style.transform='scaleX('+(tabs.length>1?i/(tabs.length-1):1)+')';if(focus)tabs[i].focus()};
+    tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(i));t.addEventListener('keydown',e=>{const k=e.key;let n=-1;if(k==='ArrowRight'||k==='ArrowDown')n=(i+1)%tabs.length;else if(k==='ArrowLeft'||k==='ArrowUp')n=(i-1+tabs.length)%tabs.length;else if(k==='Home')n=0;else if(k==='End')n=tabs.length-1;if(n>=0){e.preventDefault();show(n,true)}})});
+    tl.querySelectorAll('.tl-next[data-go]').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.go,true)));
+    show(0);
+  });
+})();
+
+/* ---------- Montador de PABX (sugestão de plano, sem preço) ---------- */
+(function(){
+  const f=document.getElementById('pbxBuilder');if(!f)return;f.addEventListener('submit',e=>e.preventDefault());
+  const $=id=>document.getElementById(id);
+  const upd=()=>{
+    const users=(f.querySelector('[name=usuarios]:checked')||{}).value||'6 a 20';
+    const dest=(f.querySelector('[name=destinos]:checked')||{}).value||'Brasil';
+    const rec=[...f.querySelectorAll('[name=recursos]:checked')].map(x=>x.value);
+    const intl=dest==='Outros países',big=users==='Mais de 50',integ=rec.includes('Teams')||rec.includes('CRM');
+    let plan='Essencial',why='Cobre ramais no computador, no celular e no telefone de mesa, com URA, filas, gravação e ligações ilimitadas para Brasil, EUA e Canadá.';
+    if(intl||integ){plan='Profissional';why=intl?'A equipe liga para outros países: o Profissional inclui ligações ilimitadas para mais de 30 destinos.':'Integrações com Teams ou CRM pedem um plano mais completo que o Essencial.'}
+    if((intl||integ)&&(big||rec.includes('IA'))){plan='Ultimate';why='Equipe grande ou com IA, além de integrações ou ligações internacionais: a versão mais completa do Unite é o melhor ponto de partida.'}
+    const add=[];if(rec.includes('Telefone de mesa'))add.push('Telefone de mesa');if(rec.includes('IA'))add.push('Usuário com IA profissional');if(rec.includes('Teams'))add.push('Integração com Microsoft Teams');if(rec.includes('Filas'))add.push('Filas de chamadas');if(intl)add.push('Números internacionais, se precisar');
+    $('mbPlan').textContent=plan;$('mbWhy').textContent=why;
+    $('mbAddons').innerHTML=add.map(a=>'<li>'+a+'</li>').join('');$('mbAddonsWrap').hidden=!add.length;
+    const msg='Olá, montei um PABX em nuvem no site da Atlys.\nPlano sugerido: net2phone Unite '+plan+'\nUsuários: '+users+'\nRecursos: '+(rec.join(', ')||'nenhum marcado')+'\nLigações: '+dest+(add.length?'\nComplementos: '+add.join(', '):'')+'\nQuero conhecer as condições.';
+    $('mbSend').href='https://wa.me/5511941451956?text='+encodeURIComponent(msg);
+    document.querySelectorAll('.pbx-plans .pl-card').forEach(c=>c.classList.toggle('is-suggested',(c.querySelector('.pl-gb strong')||{}).textContent===plan));
+    const r=f.querySelector('.mb-result');r.classList.remove('is-pulse');void r.offsetWidth;r.classList.add('is-pulse');
+  };
+  f.addEventListener('change',upd);upd();
 })();
