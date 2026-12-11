@@ -8,24 +8,101 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/"/>
   </url>
-  <url><loc>https://atlysconsultoria.com.br/portabilidade.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://atlysconsultoria.com.br/portabilidade.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/portabilidade.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/portabilidade.html"/>
+  </url>
+  <url><loc>https://atlysconsultoria.com.br/en/portabilidade.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/portabilidade.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/portabilidade.html"/>
+  </url>
   <url><loc>https://atlysconsultoria.com.br/aparelhos.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://atlysconsultoria.com.br/telefonia-movel.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://atlysconsultoria.com.br/internet-fibra.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://atlysconsultoria.com.br/pabx-nuvem.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://atlysconsultoria.com.br/telefonia-fixa.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://atlysconsultoria.com.br/gestao-contratos.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://atlysconsultoria.com.br/consultoria-telecom.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://atlysconsultoria.com.br/telefonia-movel.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/telefonia-movel.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/telefonia-movel.html"/>
+  </url>
+  <url><loc>https://atlysconsultoria.com.br/en/telefonia-movel.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/telefonia-movel.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/telefonia-movel.html"/>
+  </url>
+  <url><loc>https://atlysconsultoria.com.br/internet-fibra.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/internet-fibra.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/internet-fibra.html"/>
+  </url>
+  <url><loc>https://atlysconsultoria.com.br/en/internet-fibra.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/internet-fibra.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/internet-fibra.html"/>
+  </url>
+  <url><loc>https://atlysconsultoria.com.br/pabx-nuvem.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/pabx-nuvem.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/pabx-nuvem.html"/>
+  </url>
+  <url><loc>https://atlysconsultoria.com.br/en/pabx-nuvem.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/pabx-nuvem.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/pabx-nuvem.html"/>
+  </url>
+  <url><loc>https://atlysconsultoria.com.br/telefonia-fixa.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/telefonia-fixa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/telefonia-fixa.html"/>
+  </url>
+  <url><loc>https://atlysconsultoria.com.br/en/telefonia-fixa.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/telefonia-fixa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/telefonia-fixa.html"/>
+  </url>
+  <url><loc>https://atlysconsultoria.com.br/gestao-contratos.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/gestao-contratos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/gestao-contratos.html"/>
+  </url>
+  <url><loc>https://atlysconsultoria.com.br/en/gestao-contratos.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/gestao-contratos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/gestao-contratos.html"/>
+  </url>
+  <url><loc>https://atlysconsultoria.com.br/consultoria-telecom.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/consultoria-telecom.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/consultoria-telecom.html"/>
+  </url>
+  <url><loc>https://atlysconsultoria.com.br/en/consultoria-telecom.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/consultoria-telecom.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/consultoria-telecom.html"/>
+  </url>
   <url><loc>https://atlysconsultoria.com.br/simulador.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://atlysconsultoria.com.br/faq.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://atlysconsultoria.com.br/faq.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/faq.html"/>
+  </url>
+  <url><loc>https://atlysconsultoria.com.br/en/faq.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/faq.html"/>
+  </url>
   <url><loc>https://atlysconsultoria.com.br/blog.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://atlysconsultoria.com.br/blog-como-reduzir-conta-telefonia-empresarial.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://atlysconsultoria.com.br/blog-como-funciona-portabilidade-empresarial.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://atlysconsultoria.com.br/blog-sinais-plano-telefonia-desatualizado.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://atlysconsultoria.com.br/blog-link-dedicado-ou-banda-larga.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://atlysconsultoria.com.br/sobre.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://atlysconsultoria.com.br/clientes.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://atlysconsultoria.com.br/contato.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://atlysconsultoria.com.br/sobre.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/sobre.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/sobre.html"/>
+  </url>
+  <url><loc>https://atlysconsultoria.com.br/en/sobre.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/sobre.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/sobre.html"/>
+  </url>
+  <url><loc>https://atlysconsultoria.com.br/clientes.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/clientes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/clientes.html"/>
+  </url>
+  <url><loc>https://atlysconsultoria.com.br/en/clientes.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/clientes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/clientes.html"/>
+  </url>
+  <url><loc>https://atlysconsultoria.com.br/contato.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/contato.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/contato.html"/>
+  </url>
+  <url><loc>https://atlysconsultoria.com.br/en/contato.html</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://atlysconsultoria.com.br/contato.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atlysconsultoria.com.br/en/contato.html"/>
+  </url>
   <url><loc>https://atlysconsultoria.com.br/privacidade.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://atlysconsultoria.com.br/termos.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://atlysconsultoria.com.br/politica-de-cookies.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>

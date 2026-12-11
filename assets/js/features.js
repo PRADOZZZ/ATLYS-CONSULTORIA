@@ -175,6 +175,7 @@
 /* ---------- Internet fixa: consulta de viabilidade (CEP preenche o endereço; card pré-seleciona o plano) ---------- */
 (function(){
   const form=document.getElementById('fxForm');if(!form)return;
+  const EN=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0,T=(p,e)=>EN?e:p;
   const S=window.AtlysSecurity,$=id=>document.getElementById(id);
   const cep=$('fx-cep'),st=$('fxCepStatus');
   const set=(m,t)=>{st.textContent=m;st.dataset.state=t||''};
@@ -182,12 +183,12 @@
   let last='';
   const look=async()=>{
     const d=(cep.value||'').replace(/\D/g,'');if(d.length!==8||d===last||!S)return;last=d;
-    set('Buscando o endereço pelo CEP…');
+    set(T('Buscando o endereço pelo CEP…','Looking up the address for this CEP…'));
     try{const r=await S.api.cep(d);
       const fill=(id,v)=>{const el=$(id);if(el&&v&&!el.value)el.value=v};
       fill('fx-rua',r.logradouro);fill('fx-bairro',r.bairro);fill('fx-cid',r.localidade);if(r.uf)$('fx-uf').value=r.uf;
-      set(r.logradouro?'Endereço encontrado. Confira e informe o número.':'CEP encontrado. Complete a rua e o bairro.','success');if(r.logradouro)$('fx-num').focus();
-    }catch(e){set('Não foi possível buscar o CEP agora. Preencha o endereço manualmente.','error')}
+      set(r.logradouro?T('Endereço encontrado. Confira e informe o número.','Address found. Check it and add the street number.'):T('CEP encontrado. Complete a rua e o bairro.','CEP found. Please add the street and district.'),'success');if(r.logradouro)$('fx-num').focus();
+    }catch(e){set(T('Não foi possível buscar o CEP agora. Preencha o endereço manualmente.','We could not look up this CEP right now. Please fill in the address manually.'),'error')}
   };
   cep.addEventListener('blur',look);cep.addEventListener('input',()=>{if(cep.value.replace(/\D/g,'').length===8)look()});
   document.querySelectorAll('[data-fx-op]').forEach(a=>a.addEventListener('click',()=>{
@@ -219,22 +220,25 @@
 
 /* ---------- Montador de PABX (sugestão de plano, sem preço) ---------- */
 (function(){
-  const f=document.getElementById('pbxBuilder');if(!f)return;f.addEventListener('submit',e=>e.preventDefault());
+  const f=document.getElementById('pbxBuilder');if(!f)return;
+  const EN=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0,T=(p,e)=>EN?e:p;
+  const N={Essencial:'Essential',Profissional:'Professional',Ultimate:'Ultimate','1 a 5':'1 to 5','6 a 20':'6 to 20','21 a 50':'21 to 50','Mais de 50':'More than 50',URA:'IVR',Filas:'Call queues','Gravação':'Call recording',App:'Mobile app','Telefone de mesa':'Desk phone','Vídeo':'Video meetings',Teams:'Teams',CRM:'CRM',IA:'AI','Portabilidade':'Number porting',Brasil:'Brazil','América do Norte':'North America','Outros países':'Other countries','Usuário com IA profissional':'Professional AI user','Integração com Microsoft Teams':'Microsoft Teams integration','Filas de chamadas':'Call queues','Números internacionais, se precisar':'International numbers, if needed'},L=v=>EN&&N[v]||v,LB=v=>{const i=[...f.querySelectorAll('input')].find(x=>x.value===v),l=i&&i.closest('label');return EN&&l?l.textContent.replace(/\s+/g,' ').trim():L(v)};
+f.addEventListener('submit',e=>e.preventDefault());
   const $=id=>document.getElementById(id);
   const upd=()=>{
     const users=(f.querySelector('[name=usuarios]:checked')||{}).value||'6 a 20';
     const dest=(f.querySelector('[name=destinos]:checked')||{}).value||'Brasil';
     const rec=[...f.querySelectorAll('[name=recursos]:checked')].map(x=>x.value);
     const intl=dest==='Outros países',big=users==='Mais de 50',integ=rec.includes('Teams')||rec.includes('CRM');
-    let plan='Essencial',why='Cobre ramais no computador, no celular e no telefone de mesa, com URA, filas, gravação e ligações ilimitadas para Brasil, EUA e Canadá.';
-    if(intl||integ){plan='Profissional';why=intl?'A equipe liga para outros países: o Profissional inclui ligações ilimitadas para mais de 30 destinos.':'Integrações com Teams ou CRM pedem um plano mais completo que o Essencial.'}
-    if((intl||integ)&&(big||rec.includes('IA'))){plan='Ultimate';why='Equipe grande ou com IA, além de integrações ou ligações internacionais: a versão mais completa do Unite é o melhor ponto de partida.'}
+    let plan='Essencial',why=T('Cobre ramais no computador, no celular e no telefone de mesa, com URA, filas, gravação e ligações ilimitadas para Brasil, EUA e Canadá.','Covers extensions on computers, mobiles and desk phones, with IVR, queues, recording and unlimited calls to Brazil, the US and Canada.');
+    if(intl||integ){plan='Profissional';why=intl?T('A equipe liga para outros países: o Profissional inclui ligações ilimitadas para mais de 30 destinos.','Your team calls other countries: Professional includes unlimited calls to more than 30 destinations.'):T('Integrações com Teams ou CRM pedem um plano mais completo que o Essencial.','Teams or CRM integrations call for a fuller plan than Essential.')}
+    if((intl||integ)&&(big||rec.includes('IA'))){plan='Ultimate';why=T('Equipe grande ou com IA, além de integrações ou ligações internacionais: a versão mais completa do Unite é o melhor ponto de partida.','A large team or AI needs, plus integrations or international calls: the most complete Unite edition is the best starting point.')}
     const add=[];if(rec.includes('Telefone de mesa'))add.push('Telefone de mesa');if(rec.includes('IA'))add.push('Usuário com IA profissional');if(rec.includes('Teams'))add.push('Integração com Microsoft Teams');if(rec.includes('Filas'))add.push('Filas de chamadas');if(intl)add.push('Números internacionais, se precisar');
-    $('mbPlan').textContent=plan;$('mbWhy').textContent=why;
-    $('mbAddons').innerHTML=add.map(a=>'<li>'+a+'</li>').join('');$('mbAddonsWrap').hidden=!add.length;
-    const msg='Olá, montei um PABX em nuvem no site da Atlys.\nPlano sugerido: net2phone Unite '+plan+'\nUsuários: '+users+'\nRecursos: '+(rec.join(', ')||'nenhum marcado')+'\nLigações: '+dest+(add.length?'\nComplementos: '+add.join(', '):'')+'\nQuero conhecer as condições.';
+    $('mbPlan').textContent=L(plan);$('mbWhy').textContent=why;
+    $('mbAddons').innerHTML=add.map(a=>'<li>'+L(a)+'</li>').join('');$('mbAddonsWrap').hidden=!add.length;
+    const msg=EN?'Hello, I built a cloud PBX on the Atlys English website.\nSuggested plan: net2phone Unite '+L(plan)+'\nUsers: '+LB(users)+'\nFeatures: '+(rec.map(LB).join(', ')||'none selected')+'\nCalls: '+LB(dest)+(add.length?'\nAdd-ons: '+add.map(L).join(', '):'')+'\nI would like to know the conditions.':'Olá, montei um PABX em nuvem no site da Atlys.\nPlano sugerido: net2phone Unite '+plan+'\nUsuários: '+users+'\nRecursos: '+(rec.join(', ')||'nenhum marcado')+'\nLigações: '+dest+(add.length?'\nComplementos: '+add.join(', '):'')+'\nQuero conhecer as condições.';
     $('mbSend').href='https://wa.me/5511941451956?text='+encodeURIComponent(msg);
-    document.querySelectorAll('.pbx-plans .pl-card').forEach(c=>c.classList.toggle('is-suggested',(c.querySelector('.pl-gb strong')||{}).textContent===plan));
+    document.querySelectorAll('.pbx-plans .pl-card').forEach(c=>c.classList.toggle('is-suggested',(c.querySelector('.pl-gb strong')||{}).textContent===L(plan)));
     const r=f.querySelector('.mb-result');r.classList.remove('is-pulse');void r.offsetWidth;r.classList.add('is-pulse');
   };
   f.addEventListener('change',upd);upd();

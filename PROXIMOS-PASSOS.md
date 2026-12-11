@@ -141,7 +141,7 @@ Referências: vercel.com/docs/domains/set-up-custom-domain · vercel.com/kb/guid
 7. **Logo em vetor (SVG ou PDF)** (opcional): o logo enviado é PNG; em vetor fica nítido em qualquer tamanho.
 8. **Link do perfil no Google e mapa**: o link das avaliações (Perfil da Empresa) e o código de incorporação do mapa. Colar em `assets/js/site-config.js` (`googleReviewsUrl` e `googleMapEmbedUrl`).
 9. **Revisão dos 4 artigos do blog e da FAQ**: confirmar prazos e regras de portabilidade e fidelidade como a Atlys explica aos clientes.
-10. **Versão em inglês das páginas internas** (opcional): hoje só a home tem versão em inglês.
+10. **Versão em inglês**: home e 11 páginas internas prontas. Aparelhos, simulador, blog e páginas legais seguem só em português; a Atlys pode revisar os textos em inglês antes da publicação.
 11. **Foto própria do iPhone 18 Pro Max**: hoje Pro e Pro Max usam a mesma foto Burgundy. Para trocar, salve como `assets/img/phones/ip18-pro-max.jpg`.
 12. **Links das redes sociais** (Instagram, LinkedIn, Facebook): colar em `assets/js/site-config.js`, em `social`. Vazio = não aparece.
 13. **Confirmar o nome "N.A Locadora"** na faixa de clientes (é o que o logo mostra; antes aparecia como "Cliente Atlys").
