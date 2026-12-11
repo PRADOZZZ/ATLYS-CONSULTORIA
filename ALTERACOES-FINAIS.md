@@ -377,3 +377,10 @@ Cada item do roteiro do cliente foi conferido contra o ZIP, com teste automátic
 - Seção de problemas da home com os textos finais do cliente e o layout do mockup: fundo em degradê navy, chamada e destaque do título em azul-claro, botão "Quero revisar meus contratos", 5 problemas num card com ✓ e a frase "Sua empresa cuida do negócio. A Atlys cuida da telecom.".
 - Nova tipografia em todo o site: Manrope nos títulos (topo em ExtraBold 800, seções em Bold 700) e Inter nos textos. As fontes ficam no próprio site, em `assets/fonts`, sob a licença OFL. Os destaques em itálico serifado viraram destaque por cor.
 - Ajustes para a fonte nova: o topo continua cabendo em notebooks de pouca altura, e textos longos quebram em celulares de 320 px.
+
+## Rodada 17 (2026-12-11)
+- Home: seção de problemas com a versão curta do cliente (sem eyebrow, título "Reduza os custos de telecom e controle seus contratos.", 5 itens curtos). EN equivalente.
+- Sobre: "Para quem é a Atlys" refeita com os textos do cliente (perfis com marcador simples, faixa final "Quer saber onde sua empresa pode economizar?"). EN equivalente.
+- Sobre: "Como funciona o atendimento da Atlys" com as 5 etapas do cliente em cards (3 + 2), ícones de traço fino no lugar de números, botão "Solicitar análise de telecom". Substitui a linha do tempo de 6 etapas. EN equivalente.
+- Cores: azuis da logo como cores da marca (marinho #00205d, azul #003ea4). Azul claro de detalhe derivado do azul da logo (#86b0f3) em linhas, ícones e desenhos de fundo.
+- Páginas de serviço reorganizadas por página (ordem própria, menos blocos repetidos) e títulos menos genéricos.
