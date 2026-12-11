@@ -1651,3 +1651,69 @@ a.link-arrow:hover{color:var(--navy-800,#0d356f)}
 .jd-label{color:var(--blue)}
 .journey-hint,.journey-dark small,.journey-dark .muted{color:#6b7a8d}
 .deco-wifi.deco:after,.deco:after{opacity:.55}
+/* Seção de problemas (textos do cliente, 11/12): texto de apoio e itens com descrição */
+.pain-lead{margin:18px 0 0;max-width:520px;color:#3d4d61;font-size:1.05rem;line-height:1.6}
+.pain .pain-cta{margin-top:28px}
+.pain-grid{align-items:start}
+.pain-list-icons li{padding:18px 0}
+.pain-close{margin-top:56px;padding-top:36px}
+.pain-close h3{color:var(--ink);font-size:clamp(1.5rem,2.8vw,2.3rem)}
+.pain-close h3 em{color:var(--navy-800,#0d356f)}
+@media(min-width:901px) and (max-height:700px){.hero-ref h1{font-size:clamp(1.9rem,min(3.7vw,6.8svh),3.3rem)}.hero-ref .lead{font-size:.95rem;max-width:620px}}
+
+/* ==========================================================================
+   Tipografia definida pelo cliente (11/12/2026): Manrope nos títulos, Inter nos textos.
+   Fontes hospedadas no próprio site (assets/fonts, licença OFL).
+   ========================================================================== */
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/inter-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/inter-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/inter-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/inter-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:Manrope;font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/manrope-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:Manrope;font-style:normal;font-weight:800;font-display:swap;src:url('../fonts/manrope-latin-800-normal.woff2') format('woff2')}
+:root{--font-main:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--font-head:Manrope,Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body,button,input,textarea,select{font-family:var(--font-main)}
+h1,h2,h3,h4,.step-legend,.post-card strong,.ps-num,.who-item .n,.service .index,.diff-card .num,.journey-steps .step span,.pl-gb strong,.hs-item strong{font-family:var(--font-head);letter-spacing:-.02em}
+h1,h2{font-weight:700}h3,h4{font-weight:700}
+h1 em,h2 em,h3 em{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:inherit}
+/* Título principal: Manrope 800, 48–56 px no computador e 32–36 px no celular */
+h1{font-weight:800;line-height:1.1}
+.hero-ref h1,.page-hero h1{font-size:clamp(2rem,1.2rem + 2.6vw,3.5rem);letter-spacing:-.025em}
+/* Títulos de seção: Manrope 700, 32–40 px no computador e 26–30 px no celular */
+main h2:not(.f-title):not(.sr-only){font-size:clamp(1.625rem,1.2rem + 1.6vw,2.5rem);line-height:1.15;font-weight:700}
+/* Subtítulos e textos de apoio: Inter 400, 18–20 px no computador e 16–18 px no celular */
+.lead,.hero-ref .lead,.page-hero .lead,.section-head p,.pain-lead,.journey-head p{font-family:var(--font-main);font-weight:400;font-size:clamp(1rem,.9rem + .45vw,1.25rem);line-height:1.6}
+/* destaques que eram itálico serifado viram cor, sem itálico */
+.hero-ref h1 em{color:var(--silver,#b9c1cc)}
+.testimonial blockquote p,.proof-quote blockquote p{font-family:var(--font-head);font-style:normal;font-weight:700;letter-spacing:-.015em}
+.nav>a,.nav-drop>button,.btn{font-family:var(--font-main);font-weight:600;letter-spacing:0}
+.eyebrow,.kicker,.hero-pill{font-family:var(--font-main);font-weight:600;letter-spacing:.12em}
+/* topo continua cabendo em notebooks de pouca altura */
+@media(min-width:901px) and (max-height:780px){.hero-ref h1{font-size:clamp(2rem,min(3.6vw,6.6svh),3.25rem)}.hero-ref .lead{font-size:1.05rem}}
+@media(min-width:901px) and (max-height:660px){.hero-ref h1{font-size:clamp(1.85rem,min(3.3vw,6.2svh),2.9rem)}.hero-ref .lead{font-size:.98rem}}
+/* Inter é mais larga que a Baskerville: textos longos quebram em telas de 320 px */
+.footer a,.footer-contact a,.contact-list a{overflow-wrap:anywhere;min-width:0}
+@media(max-width:400px){.faq-nav a{white-space:normal;min-width:0}.faq-nav{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.g-block{grid-template-columns:minmax(0,1fr)!important}.g-block>*{min-width:0}.g-block .btn{white-space:normal;text-align:center}}
+@media(min-width:901px) and (max-width:1120px) and (max-height:660px){.hero-ref .lead{font-size:.92rem;line-height:1.5;margin-top:10px}.hero-ref h1{font-size:1.9rem}.hero-ref .hero-actions{margin-top:14px}.hero-ref-shell{gap:14px}}
+
+/* Seção de problemas no layout enviado pelo cliente (11/12): fundo em degradê navy, lista em card com ✓ */
+.pain.pain-v2{background:linear-gradient(135deg,#163a6b 0%,#0e2a52 45%,#081a33 100%)!important;color:#fff}
+.pain-v2 .eyebrow{color:#9fd0f7;text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:600}
+.pain-v2 .eyebrow:before{display:none}
+.pain-v2 h2{color:#fff}
+.pain-v2 h2 em{color:#a9d4f8;box-shadow:none;background:none}
+.pain-v2 .pain-lead{color:#cdd8e6}
+.pain-v2 .btn.light{background:#f5f9fd;color:#0b1f3d;border-color:#f5f9fd;border-radius:8px}
+.pain-v2 .btn.light:hover{background:#fff}
+.pain-v2 .pain-list{border:1px solid rgba(190,210,235,.28)!important;border-radius:16px;padding:6px 22px;background:rgba(255,255,255,.025)}
+.pain-v2 .pain-list li{border-bottom:1px solid rgba(255,255,255,.13)!important;padding:18px 0;grid-template-columns:34px 1fr;gap:14px}
+.pain-v2 .pain-list li:last-child{border-bottom:0!important}
+.pain-v2 .pain-list-icons strong{color:#fff;font-family:var(--font-head);font-size:1.08rem}
+.pain-v2 .pain-list-icons li span:not(.pain-ico){color:#cdd8e6}
+.pain-v2 .pain-ico{width:32px!important;height:32px!important;display:grid;place-items:center;border-radius:7px!important;background:rgba(124,192,244,.16)!important;border:1px solid rgba(124,192,244,.32)!important;color:#d6ebfc}
+.pain-v2 .pain-ico svg{width:17px;height:17px;stroke-width:2}
+.pain-v2 .pain-close{border-top:1px solid rgba(255,255,255,.16)}
+.pain-v2 .pain-close h3{color:#fff}
+.pain-v2 .pain-close h3 em{color:#a9d4f8}
+.pain-v2 .pain-grid{align-items:center}

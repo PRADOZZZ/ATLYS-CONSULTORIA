@@ -371,3 +371,9 @@ Cada item do roteiro do cliente foi conferido contra o ZIP, com teste automátic
 - Operadoras em fileira estática e monocromática (sem caixas nem faixa rolando), mantendo o mapa do Brasil em linhas.
 - Desenhos de fundo em traço fino azul-claro, um por tópico, em `assets/img/deco/` (wi-fi, dinheiro, telefone, contrato, celular, portabilidade, gráfico, rede, mapa). Para mudar a cor, troque `#7cc0f4` dentro dos SVGs.
 - Versão EN acompanha: home enxuta, mesmo cabeçalho e detalhes da jornada em inglês nas páginas internas.
+
+## Rodada 16 (11/12/2026): pedidos do cliente
+- Topo da home com os textos do cliente: selo "Soluções integradas em Telecom", título "Sua empresa foca no negócio. A Atlys cuida da telefonia e da internet." e o novo subtítulo. A versão EN e a descrição de compartilhamento (og:description) acompanham.
+- Seção de problemas da home com os textos finais do cliente e o layout do mockup: fundo em degradê navy, chamada e destaque do título em azul-claro, botão "Quero revisar meus contratos", 5 problemas num card com ✓ e a frase "Sua empresa cuida do negócio. A Atlys cuida da telecom.".
+- Nova tipografia em todo o site: Manrope nos títulos (topo em ExtraBold 800, seções em Bold 700) e Inter nos textos. As fontes ficam no próprio site, em `assets/fonts`, sob a licença OFL. Os destaques em itálico serifado viraram destaque por cor.
+- Ajustes para a fonte nova: o topo continua cabendo em notebooks de pouca altura, e textos longos quebram em celulares de 320 px.
