@@ -359,3 +359,15 @@ Cada item do roteiro do cliente foi conferido contra o ZIP, com teste automátic
 - `hreflang` entre PT e EN em cada par de páginas e `sitemap.xml` com as 11 URLs novas (34 no total).
 - Textos gerados por JS em inglês nas páginas EN: mensagens da consulta de CEP e o montador de PABX (plano, justificativa, complementos e resumo do WhatsApp).
 - Os nomes dos campos do formulário continuam em português, para a planilha e o e-mail de leads chegarem no mesmo formato.
+
+## Rodada 15 (11/12/2026): home curta, visual mais profissional e mais claro
+- Topo da home cabe inteiro na primeira tela de notebooks (testado de 1024×600 a 1920×950). Margens laterais maiores em telas médias.
+- Nova foto de fundo no topo: sala de reunião em tom cinza-azulado (`assets/img/team/hero-home.webp`), sem pessoa posando e sem manchas de brilho. Para usar uma foto real da Atlys, basta substituir esse arquivo.
+- Título do topo mais firme (sem troca para itálico), linha fina no lugar do selo em pílula, botões retos e faixa fina com 5,0, 17 avaliações e diagnóstico gratuito.
+- Home de ~10 seções para 5: topo, operadoras, soluções (6 cards que levam às páginas), "Isso parece familiar?", prova social (5,0 + depoimento) e chamada final. Nada foi apagado do site: portabilidade, diferenciais, jornada, clientes e formulário/mapa seguem nas páginas próprias.
+- Cabeçalho: Soluções, A Atlys, Clientes e Contato. O Simulador entrou no menu Soluções e o Blog fica no rodapé. O carrinho só aparece com aparelho adicionado. O botão flutuante "Fale conosco" só aparece depois que a pessoa rola a página.
+- Site mais claro: seções que eram navy (jornada, clientes, dores) agora têm fundo claro. Navy fica no cabeçalho, topo, faixa final e rodapé.
+- Ícones de traço fino sem círculos coloridos; cantos retos em botões, abas e selos; linhas e divisores em prata; azul-claro em detalhes (sublinhado de títulos, realces, hovers).
+- Operadoras em fileira estática e monocromática (sem caixas nem faixa rolando), mantendo o mapa do Brasil em linhas.
+- Desenhos de fundo em traço fino azul-claro, um por tópico, em `assets/img/deco/` (wi-fi, dinheiro, telefone, contrato, celular, portabilidade, gráfico, rede, mapa). Para mudar a cor, troque `#7cc0f4` dentro dos SVGs.
+- Versão EN acompanha: home enxuta, mesmo cabeçalho e detalhes da jornada em inglês nas páginas internas.

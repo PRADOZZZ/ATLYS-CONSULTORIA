@@ -78,7 +78,7 @@ function removeItem(id){delete cart[id];save()}
 const prod=id=>PRODUCTS.find(x=>x.id===id);
 function updateCartUI(){
   const count=Object.values(cart).reduce((a,b)=>a+b,0),kinds=Object.keys(cart).length;
-  document.querySelectorAll('.cart-count').forEach(x=>x.textContent=count);
+  document.querySelectorAll('.cart-count').forEach(x=>x.textContent=count);document.querySelectorAll('.cart-link,.mobile-menu a[href*="cart=1"]').forEach(x=>x.classList.toggle('has-items',count>0));
   const sum=$('#cartSummary');if(sum)sum.innerHTML=`<span>${kinds} produto${kinds===1?'':'s'}</span><span>${count} aparelho${count===1?'':'s'}</span>`;
   const list=$('#cartList');if(!list)return;
   if(!count){list.innerHTML='<div class="empty">Seu carrinho está vazio.<br>Escolha os aparelhos no catálogo.</div>';return}
