@@ -93,6 +93,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const cart=safeGet('atlys-cart',{});
   const total=Object.values(cart).reduce((a,b)=>a+b,0);
   $$('.cart-count').forEach(x=>x.textContent=total);
+  $$('.cart-link,.mobile-menu a[href*="cart=1"]').forEach(x=>x.classList.toggle('has-items',total>0));
 
   /* clientes — esteira infinita (logos já existentes na pasta) */
   const track=$('#brandTrack');
@@ -169,6 +170,8 @@ function buildChat(){
   const box=document.createElement('section');box.className='chat';box.setAttribute('role','dialog');box.setAttribute('aria-label',T('Atendimento Atlys','Atlys chat'));
   box.innerHTML='<div class="chat-privacy">'+T('Ao continuar, seus dados serão usados para retorno comercial.','By continuing, your details will be used for a sales follow-up.')+' <a href="'+BASE+'privacidade.html" target="_blank">'+T('Privacidade','Privacy')+'</a></div><div class="chat-head"><div><strong>Atlys Consultoria</strong><small>'+T('Pré-atendimento','Pre-service')+'</small></div><button type="button" aria-label="'+T('Fechar','Close')+'">×</button></div><div class="chat-body" aria-live="polite"></div><form class="chat-form"><label class="sr-only" for="chatIn">'+T('Sua resposta','Your answer')+'</label><input id="chatIn" autocomplete="off" placeholder="'+T('Digite aqui...','Type here...')+'"><button>'+T('Enviar','Send')+'</button></form>';
   document.body.append(btn,box);
+  /* o botão flutuante só aparece depois que a pessoa rola a página */
+  const tuck=()=>{if(!box.classList.contains('open'))btn.classList.toggle('is-tucked',scrollY<360)};tuck();addEventListener('scroll',tuck,{passive:true});
   const body=box.querySelector('.chat-body'),form=box.querySelector('form'),input=box.querySelector('input');
   let started=false;
   const say=(t,c)=>{const d=document.createElement('div');d.className='msg '+c;d.textContent=t;body.append(d);body.scrollTop=body.scrollHeight;return d};

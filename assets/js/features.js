@@ -51,6 +51,9 @@
     'Assessment':['Reviews contracts, bills, lines, links and devices, and talks to the people who use them.','A clear picture of what the company contracts, uses and pays today.'],
     'Technical review':['Compares usage, coverage and conditions across carriers and points out where to adjust.','A side-by-side proposal with the points of attention for each option.'],
     'Implementation':['Handles contracting, number portability, activation and contact with carriers.','A single point of contact throughout the switch.'],
+    'Comparison':['Compares plans, coverage and conditions across carriers based on real usage.','Options side by side, with the points of attention for each one.'],
+    'Contracting':['Organizes the proposal, paperwork and order with the carrier.','A clear proposal and an order followed up to the end.'],
+    'Follow-up':['Checks the activation and the first bills, and stays on after the sale.','Someone to call when something does not go as agreed.'],
     'Monitoring':['Checks the first bills and follows contracts, tickets and renewal dates.','Contract and costs followed up after signing.']
   };
   $$('.journey-steps').forEach((wrap,wi)=>{
