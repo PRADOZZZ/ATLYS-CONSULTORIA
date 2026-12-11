@@ -1754,3 +1754,15 @@ main h2:not(.f-title):not(.sr-only){font-size:clamp(1.625rem,1.2rem + 1.6vw,2.5r
 @media(max-width:900px){.cf-grid{grid-template-columns:1fr 1fr}.cf-card,.cf-card:nth-child(4){grid-column:span 1}.cf-card:nth-child(5){grid-column:1/-1}}
 @media(max-width:560px){.cf-grid{grid-template-columns:1fr}.cf-card:nth-child(5){grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.cf-card{transition:none}.cf-card:hover{transform:none}}
+
+/* Rodada 17: mais desenhos de fundo (mesmo traço) */
+.deco-analise:after{background-image:url('../img/deco/analise.svg')}
+.deco-empresas:after{background-image:url('../img/deco/empresas.svg')}
+.deco-processo:after{background-image:url('../img/deco/processo.svg')}
+.deco-protecao:after{background-image:url('../img/deco/protecao.svg')}
+.deco-suporte:after{background-image:url('../img/deco/suporte.svg')}
+.pain-v2.deco:after,.journey-dark.deco:after,.dark.deco:after{opacity:.28}
+.deco-top:after{top:40px;transform:none}
+.deco-bottom:after{top:auto;bottom:24px;transform:none;width:clamp(200px,20vw,280px)}
+@media(max-width:900px){.deco-bottom:after{bottom:-30px}}
+@media(min-width:901px){.pq-sec.deco:after{left:max(24px,calc((100vw - var(--max))/2 + 330px));bottom:150px;width:250px;opacity:.6}}
