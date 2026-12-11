@@ -37,3 +37,12 @@
     nums.forEach(n=>io.observe(n));
   }
 })();
+
+/* fotos de conteúdo: revelação suave uma única vez ao entrar na tela */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  const imgs=[...document.querySelectorAll('main img[src*="/team/"], main img[src*="/institutional/"], .pbx-figure img, .port-media')].filter(i=>!i.closest('.hero,.page-hero'));
+  if(!imgs.length)return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  imgs.forEach(i=>{i.classList.add('photo-reveal');io.observe(i)});
+})();

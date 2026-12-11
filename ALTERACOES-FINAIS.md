@@ -341,3 +341,13 @@ Cada item do roteiro do cliente foi conferido contra o ZIP, com teste automátic
 - Carrosséis de planos: 3 cards ocupam a largura toda; card único (TIM internet) vira destaque horizontal.
 - Micro-interações: cards de plano sobem levemente no hover, troca de aba com fade curto, linha da tabela destacada no hover. Tudo desligado com "reduzir movimento".
 - Removida a última animação em loop (bloco flutuante do hero).
+
+## Rodada 13 (11/12/2026): acabamento final, home enxuta e novas interações
+- Regra do cliente: nada de tópicos numerados. Passos de formulário, consulta de viabilidade, jornada e PDF do simulador agora usam ícones ou marcadores.
+- Topo das páginas internas (10 páginas): quadro ao lado com 3 passos ilustrados por ícones e um link de ação próprio de cada serviço. Some no celular para o topo continuar curto.
+- Faixa final "Quer saber o que a sua empresa pode ajustar?" antes do rodapé nas páginas que não tinham chamada final.
+- Fotos de conteúdo aparecem com revelação suave uma única vez; cabeçalho ganha sombra ao rolar (já encolhia).
+- Home enxuta, como resumo: hero, operadoras, dores, portabilidade, serviços, diferenciais, "Como a Atlys trabalha" compacto, clientes, avaliações e contato. Conteúdo redistribuído, sem perda: "Para quem é" → Sobre; "Cenários de atuação" → Clientes; "Aparelhos em destaque" → Telefonia móvel; "A Atlys" e "Equipe" já existiam em Sobre.
+- Linha do tempo interativa "Como a Atlys trabalha" (6 etapas com ícones) em Sobre; na home, versão compacta com link.
+- Montador de PABX em `pabx-nuvem.html#montador`: usuários, recursos e destinos → plano net2phone sugerido, complementos e WhatsApp com o resumo. Sem preço.
+- Dúvidas das 6 páginas de serviço viraram cards que giram ao toque (pergunta na frente, resposta no verso), com teclado e movimento reduzido.

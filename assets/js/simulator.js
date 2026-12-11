@@ -63,7 +63,7 @@
       const emp=clean(form.querySelector('[name=empresa]').value,120);
       ATLYS_PDF.download('resumo-simulador-atlys.pdf',{title:'Resumo do simulador de economia',subtitle:'Gerado em '+today()+(emp?' para '+emp:'')+' · atlysconsultoria.com.br/simulador.html',
         sections:[{h:'Dados informados por você',lines:['Linhas: '+d.linhas,'Fatura mensal aproximada: '+money(d.fatura),'Média por linha: '+(d.perLine?money(d.perLine):'—'),d.ops.length?'Operadoras: '+d.ops.join(', '):'Operadoras: não informado']},
-          {h:'Pontos de atenção para olhar primeiro',lines:d.items.map((it,i)=>(i+1)+'. '+it.t+' — '+it.d)},
+          {h:'Pontos de atenção para olhar primeiro',lines:d.items.map(it=>'- '+it.t+' — '+it.d)},
           {h:'Próximo passo',lines:['Envie a fatura para a Atlys pelo WhatsApp '+((window.ATLYS_CONFIG||{}).whatsappLabel||'(11) 94145-1956')+' para uma análise gratuita.']}],note:NOTE});
     }else if(b.dataset.pdf==='checklist'){
       const qs=[...document.querySelectorAll('.bc-q')];const yes=qs.filter(q=>q.querySelector('input[value="sim"]:checked')).map(q=>q.querySelector('legend').textContent.trim());
