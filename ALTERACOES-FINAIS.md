@@ -331,3 +331,13 @@ Cada item do roteiro do cliente foi conferido contra o ZIP, com teste automátic
 - Topo da página: "Consultar viabilidade do endereço" e "Ver planos por operadora".
 - Correção geral: o link "Me ligue" nos cartões de contato escuros ganhou contraste.
 - O script das abas agora serve as duas páginas (móvel e internet).
+
+## Rodada 12 (11/12/2026): PABX em nuvem net2phone e polimento geral
+- `pabx-nuvem.html`: nova seção "PABX em nuvem net2phone Unite" (chamadas, reuniões e mensagens, com imagem dos aparelhos da apresentação), "Lista de recursos" em 9 abas (sistema, chamadas, mobilidade, reuniões, IA, gestão, integrações, segurança e números), planos Essencial, Profissional e Ultimate sem valores ("Consultar condições" no WhatsApp) e complementos. Nada da proposta comercial do PDF (cliente, valores, link) foi usado.
+- Topo da página: "Ver planos e consultar condições" e "Ver todos os recursos".
+- Telas largas (1600 px ou mais): conteúdo um pouco mais largo, menos sobra nas laterais.
+- Títulos e parágrafos com quebra de linha equilibrada.
+- Seções "O que está incluído": o texto acompanha a lista ao rolar, sem vazio embaixo.
+- Carrosséis de planos: 3 cards ocupam a largura toda; card único (TIM internet) vira destaque horizontal.
+- Micro-interações: cards de plano sobem levemente no hover, troca de aba com fade curto, linha da tabela destacada no hover. Tudo desligado com "reduzir movimento".
+- Removida a última animação em loop (bloco flutuante do hero).
