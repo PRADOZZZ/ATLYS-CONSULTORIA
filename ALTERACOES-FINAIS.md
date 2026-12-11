@@ -386,3 +386,9 @@ Cada item do roteiro do cliente foi conferido contra o ZIP, com teste automátic
 - Páginas de serviço reorganizadas por página (ordem própria, menos blocos repetidos) e títulos menos genéricos.
 - Desenhos de fundo em traço fino viram marca do site: 5 desenhos novos (análise de fatura, prédios, processo, proteção, suporte), mesmo traço e azul claro da logo, em mais 44 seções (PT e EN), incluindo as seções novas do cliente.
 - Menos "cara de IA": rodapé sem a fórmula de três palavras; "Para quem é:" virou frase própria em cada serviço; formulários com título e texto próprios por página; Sobre sem o bloco de diferenciais repetido; Consultoria sem a jornada genérica (o processo oficial está em Sobre); Clientes sem os cenários genéricos; textos da equipe e de Contato mais diretos.
+
+## Rodada 18 (2026-12-11)
+- As 6 páginas de serviço abrem, logo após o topo, no formato da seção de problemas do cliente (degradê com os azuis da logo, título curto, botão e card com ✓), com conteúdo próprio de cada serviço. Esse bloco substitui o antigo bloco de 4 cards "O que a Atlys faz". PT e EN.
+- Faixa "Tem a última fatura aí?" com botão para enviar a fatura no WhatsApp (mensagem pronta), antes das dúvidas em cada serviço. Na home, o botão principal da faixa final virou "Enviar fatura no WhatsApp".
+- Desenhos de traço fino em mais 28 seções (blog, páginas legais, 404 e seções que estavam lisas) e o mapa do Brasil no rodapé.
+- Degradê da seção de problemas ajustado aos azuis da logo.
