@@ -351,3 +351,11 @@ Cada item do roteiro do cliente foi conferido contra o ZIP, com teste automátic
 - Linha do tempo interativa "Como a Atlys trabalha" (6 etapas com ícones) em Sobre; na home, versão compacta com link.
 - Montador de PABX em `pabx-nuvem.html#montador`: usuários, recursos e destinos → plano net2phone sugerido, complementos e WhatsApp com o resumo. Sem preço.
 - Dúvidas das 6 páginas de serviço viraram cards que giram ao toque (pergunta na frente, resposta no verso), com teclado e movimento reduzido.
+
+## Rodada 14 (11/12/2026): páginas internas em inglês
+- 11 páginas novas em `en/`: portabilidade, telefonia-movel, internet-fibra, pabx-nuvem, telefonia-fixa, gestao-contratos, consultoria-telecom, sobre, clientes, contato e faq. Mesmo visual, mesmos componentes, textos e WhatsApp em inglês.
+- Menu, rodapé e cards da versão EN apontam para essas páginas. O que continua só em português (aparelhos, simulador, blog, privacidade, termos, cookies) segue marcado com a etiqueta "PT".
+- Seletor PT/EN de cada página interna leva à mesma página no outro idioma (antes ia sempre para a home).
+- `hreflang` entre PT e EN em cada par de páginas e `sitemap.xml` com as 11 URLs novas (34 no total).
+- Textos gerados por JS em inglês nas páginas EN: mensagens da consulta de CEP e o montador de PABX (plano, justificativa, complementos e resumo do WhatsApp).
+- Os nomes dos campos do formulário continuam em português, para a planilha e o e-mail de leads chegarem no mesmo formato.
