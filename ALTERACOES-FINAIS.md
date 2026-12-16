@@ -397,3 +397,7 @@ Cada item do roteiro do cliente foi conferido contra o ZIP, com teste automátic
 - Logo oficial (símbolo + Atlys CONSULTORIA) enviada pelo Prado em todas as páginas: topo e rodapé com o símbolo nas cores da logo, favicons, ícones do app, logo do PDF e imagens de compartilhamento (og-*.jpg).
 - Logos reais das operadoras (TIM Empresas, Claro Empresas, Vivo Empresas, Algar Telecom, net2phone) em assets/img/operadoras/*.webp: faixa da home, abas de planos (móvel e internet) e PABX.
 - Home: faixa das operadoras com os textos do cliente; novo texto em "Escolha por onde começar"; topo sem a linha "Comparação entre operadoras…"; "Como funciona o atendimento" também na home. PT e EN.
+- Home na ordem pedida pelo cliente no vídeo: topo, operadoras, problemas, soluções, como funciona, avaliações, contato. A seção de problemas tem um desenho de conexão discreto no fundo.
+- Desenhos de fundo redesenhados só com temas de rede e tecnologia (servidor, circuito, torre de sinal, fibra, nuvem conectada, globo, chip, conexão), mesmo traço fino e azul claro da logo.
+- Logos das operadoras menores, em preto e branco, com a cor original ao passar o mouse ou tocar (e na aba selecionada).
+- Telefonia móvel: título "Planos de Telefonia Móvel / Sob Medida para / Sua Equipe"; cabeçalho dos planos "Conheça os planos empresariais da Vivo, Claro e TIM" + "Compare franquias, benefícios e condições exclusivas…"; sem a validade da oferta da TIM (também na internet fibra). PT e EN.
