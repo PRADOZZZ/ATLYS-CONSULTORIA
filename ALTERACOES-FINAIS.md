@@ -402,3 +402,13 @@ Cada item do roteiro do cliente foi conferido contra o ZIP, com teste automátic
 - Logos das operadoras menores, em preto e branco, com a cor original ao passar o mouse ou tocar (e na aba selecionada).
 - Telefonia móvel: título "Planos de Telefonia Móvel / Sob Medida para / Sua Equipe"; cabeçalho dos planos "Conheça os planos empresariais da Vivo, Claro e TIM" + "Compare franquias, benefícios e condições exclusivas…"; sem a validade da oferta da TIM (também na internet fibra). PT e EN.
 - Capa da home: imagem escolhida pelo cliente (consultor ao telefone com a Ponte Estaiada), em WebP (assets/img/team/hero-capa.webp e hero-capa-1200.webp para celular), com o rosto preservado no notebook e no celular. PT e EN.
+
+## Rodada 20 (16/12/2026)
+- Capas enviadas pelo cliente em todas as páginas (PT e EN): gestão (gestao-contratos, simulador, blog, blog-reduzir), parceria (sobre, clientes, consultoria-telecom, faq), portabilidade (portabilidade, blog-portabilidade), aparelhos, internet (internet-fibra, blog-link-dedicado), pabx (pabx-nuvem, telefonia-fixa, contato), móvel (telefonia-movel, blog-sinais). Arquivos em assets/img/pages/capa-*.webp (+ -900 para celular).
+- CTA único "Solicitar análise de telecom" (EN "Request a telecom review"). Mantidos de propósito: "Solicitar proposta" no checkout da loja de aparelhos e "Solicitar proposta e abrir WhatsApp" (pedido de aparelho, ação diferente). "Enviar fatura para análise" virou "Enviar fatura no WhatsApp".
+- Faixa curta com as 5 etapas (texto do cliente) antes da faixa da fatura nas 7 páginas de serviço, com link "Ver cada etapa" para sobre.html#como-funciona.
+- Clientes: seção #casos pronta e OCULTA (atributo hidden) para os casos reais. Preencher e remover "hidden".
+- Título das operadoras: "Somos parceiros dos principais canais das operadoras."
+- Faixa das operadoras virou seção própria (fundo cinza claro, mais espaço, sem o mapa atrás do texto); os 5 logos agora têm o mesmo tratamento: logo recortado em fundo transparente, mesmo tamanho ótico, cartões brancos iguais, cinza e cor ao passar o mouse. As abas de planos usam os mesmos arquivos.
+- Seção azul "Reduza os custos…": desenho em linha (fatura + barras caindo + linha de tendência com nós) acima do título, sem ficar atrás do texto (assets/img/deco/custos.svg).
+- Imagens de compartilhamento (og-*.jpg) refeitas com as novas capas; novas para móvel, internet, PABX, fixa, gestão, consultoria e sobre.

@@ -181,3 +181,8 @@ Tudo abaixo já está no código e fica desligado até alguém preencher `assets
 **5. LGPD**: preencha `dpoName` e `dpoEmail`. O contato aparece na Política de Cookies (seção "Encarregado").
 
 **6. Aplicativo (PWA)**: já funciona depois de publicado em https. Em celulares, "Adicionar à tela inicial" usa o ícone da Atlys. Numa reformulação grande do site, troque `VERSAO` no topo do `sw.js` para limpar caches antigos (o HTML já vem sempre da rede).
+
+## Após a rodada 20
+- Casos reais de clientes (Douglas): preencher a seção #casos em clientes.html e en/clientes.html e remover o atributo hidden.
+- Link do perfil Google e embed do mapa: preencher googleReviewsUrl e googleMapEmbedUrl em assets/js/site-config.js.
+- Logo em vetor (SVG/PDF).
