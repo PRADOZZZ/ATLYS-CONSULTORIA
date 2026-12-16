@@ -1818,3 +1818,10 @@ main h2:not(.f-title):not(.sr-only){font-size:clamp(1.625rem,1.2rem + 1.6vw,2.5r
 .op-tile:hover img,.op-tile:active img,.op-tile:focus-within img,.pl-tabs [role=tab]:hover .tab-logo,.pl-tabs [role=tab][aria-selected=true] .tab-logo,.pbx-op-logo:hover{filter:none;opacity:1}
 @media(prefers-reduced-motion:reduce){.op-tile img,.tab-logo,.pbx-op-logo{transition:none}}
 @media(min-width:900px){.page-hero h1.h1-3l{max-width:none;white-space:nowrap}}
+/* Rodada 19: capa escolhida pelo cliente (consultor e Ponte Estaiada) */
+.hero-photo{background-image:url('../img/team/hero-capa.webp');background-position:78% 30%;background-size:cover}
+.hero-photo:after{background:linear-gradient(90deg,rgba(0,16,46,.9) 0%,rgba(0,16,46,.78) 34%,rgba(0,16,46,.32) 58%,rgba(0,16,46,.08) 100%),linear-gradient(180deg,rgba(0,16,46,.3) 0%,rgba(0,16,46,0) 26%,rgba(0,16,46,.55) 100%)}
+@media(max-width:900px){
+ .hero-photo{background-image:url('../img/team/hero-capa-1200.webp');background-position:80% 20%}
+ .hero-photo:after{background:linear-gradient(180deg,rgba(0,16,46,.55) 0%,rgba(0,16,46,.72) 45%,rgba(0,16,46,.9) 100%)}
+}

@@ -401,3 +401,4 @@ Cada item do roteiro do cliente foi conferido contra o ZIP, com teste automátic
 - Desenhos de fundo redesenhados só com temas de rede e tecnologia (servidor, circuito, torre de sinal, fibra, nuvem conectada, globo, chip, conexão), mesmo traço fino e azul claro da logo.
 - Logos das operadoras menores, em preto e branco, com a cor original ao passar o mouse ou tocar (e na aba selecionada).
 - Telefonia móvel: título "Planos de Telefonia Móvel / Sob Medida para / Sua Equipe"; cabeçalho dos planos "Conheça os planos empresariais da Vivo, Claro e TIM" + "Compare franquias, benefícios e condições exclusivas…"; sem a validade da oferta da TIM (também na internet fibra). PT e EN.
+- Capa da home: imagem escolhida pelo cliente (consultor ao telefone com a Ponte Estaiada), em WebP (assets/img/team/hero-capa.webp e hero-capa-1200.webp para celular), com o rosto preservado no notebook e no celular. PT e EN.
