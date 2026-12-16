@@ -392,3 +392,8 @@ Cada item do roteiro do cliente foi conferido contra o ZIP, com teste automátic
 - Faixa "Tem a última fatura aí?" com botão para enviar a fatura no WhatsApp (mensagem pronta), antes das dúvidas em cada serviço. Na home, o botão principal da faixa final virou "Enviar fatura no WhatsApp".
 - Desenhos de traço fino em mais 28 seções (blog, páginas legais, 404 e seções que estavam lisas) e o mapa do Brasil no rodapé.
 - Degradê da seção de problemas ajustado aos azuis da logo.
+
+## Rodada 19 (2026-12-16)
+- Logo oficial (símbolo + Atlys CONSULTORIA) enviada pelo Prado em todas as páginas: topo e rodapé com o símbolo nas cores da logo, favicons, ícones do app, logo do PDF e imagens de compartilhamento (og-*.jpg).
+- Logos reais das operadoras (TIM Empresas, Claro Empresas, Vivo Empresas, Algar Telecom, net2phone) em assets/img/operadoras/*.webp: faixa da home, abas de planos (móvel e internet) e PABX.
+- Home: faixa das operadoras com os textos do cliente; novo texto em "Escolha por onde começar"; topo sem a linha "Comparação entre operadoras…"; "Como funciona o atendimento" também na home. PT e EN.

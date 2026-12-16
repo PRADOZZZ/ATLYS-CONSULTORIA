@@ -1784,3 +1784,24 @@ main h2:not(.f-title):not(.sr-only){font-size:clamp(1.625rem,1.2rem + 1.6vw,2.5r
 .footer{position:relative;isolation:isolate;overflow:hidden}
 .footer:after{content:"";position:absolute;z-index:-1;pointer-events:none;right:max(-60px,calc((100vw - var(--max))/2 - 140px));top:20px;width:clamp(260px,30vw,440px);aspect-ratio:1;background:url('../img/deco/mapa.svg') center/contain no-repeat;opacity:.16}
 @media(max-width:700px){.footer:after{width:240px;opacity:.1}}
+
+/* Rodada 19: logo oficial (símbolo + Atlys CONSULTORIA), cores da logo no topo e rodapé */
+.brand img,.site-header .brand img{height:46px;width:auto;filter:none}
+.footer .brand img{height:56px;filter:none}
+@media(max-width:900px){.brand img,.site-header .brand img{height:40px}}
+/* Rodada 19: logos reais das operadoras */
+.partner-ops{padding:56px 0 40px}
+.ops-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:30px}
+.ops-head h2{font-size:clamp(1.35rem,1rem+1.1vw,1.9rem);line-height:1.25;margin:0;color:var(--navy)}
+.ops-head p{margin:0;color:var(--muted);max-width:58ch}
+.ops-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.op-tile{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;transition:transform .25s ease,border-color .25s ease}
+.op-tile img{display:block;width:100%;height:auto;aspect-ratio:2/1}
+.op-tile:hover{transform:translateY(-2px);border-color:var(--sky-accent-line)}
+.partner-ops .partner-disclaimer{margin-top:16px}
+@media(max-width:900px){.ops-head{grid-template-columns:1fr;gap:12px}.ops-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.ops-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.op-tile{transition:none}.op-tile:hover{transform:none}}
+.tab-logo{display:inline-block;width:44px;height:22px;border-radius:4px;vertical-align:middle;margin-right:8px;object-fit:cover}
+.pbx-op-logo{display:block;width:150px;height:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:18px}
+.pl-tabs [role=tab]{display:inline-flex;align-items:center;justify-content:center}@media(max-width:480px){.tab-logo{display:none}}
