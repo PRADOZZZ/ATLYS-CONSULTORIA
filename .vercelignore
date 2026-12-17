@@ -1,5 +1,3 @@
-# Arquivos internos que não vão para o site publicado
-# (documentação, planejamento, testes e imagens brutas)
 *.md
 *.txt
 !robots.txt

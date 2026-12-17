@@ -1,7 +1,7 @@
 /**
  * ATLYS — Planilha de leads do site (Google Apps Script)
  *
- * Como usar (passo a passo completo em PROXIMOS-PASSOS.md):
+ * Como usar:
  * 1. Crie uma planilha no Google Sheets na conta da Atlys.
  * 2. Menu Extensões > Apps Script. Apague o conteúdo e cole este arquivo inteiro.
  * 3. Implantar > Nova implantação > Tipo "App da Web".
