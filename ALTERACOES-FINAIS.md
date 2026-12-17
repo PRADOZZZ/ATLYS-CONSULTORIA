@@ -412,3 +412,9 @@ Cada item do roteiro do cliente foi conferido contra o ZIP, com teste automátic
 - Faixa das operadoras virou seção própria (fundo cinza claro, mais espaço, sem o mapa atrás do texto); os 5 logos agora têm o mesmo tratamento: logo recortado em fundo transparente, mesmo tamanho ótico, cartões brancos iguais, cinza e cor ao passar o mouse. As abas de planos usam os mesmos arquivos.
 - Seção azul "Reduza os custos…": desenho em linha (fatura + barras caindo + linha de tendência com nós) acima do título, sem ficar atrás do texto (assets/img/deco/custos.svg).
 - Imagens de compartilhamento (og-*.jpg) refeitas com as novas capas; novas para móvel, internet, PABX, fixa, gestão, consultoria e sobre.
+
+## Rodada 21 (17/12/2026)
+- Rodapé: novo bloco "Contato e endereço" com telefones, WhatsApp, e-mail, endereço completo e mapa do Google (com botão "Abrir no Google Maps"); nas páginas Contato e Cases o bloco fica sem mapa, porque a página já tem um.
+- Telefones não se repetem mais: a lista de contatos ao lado do formulário das páginas de serviço foi retirada (fica a do rodapé).
+- Home: título "Sua empresa cuida do negócio. A Atlys cuida da telefonia e Internet." e seção de soluções "Soluções em telecom para a sua empresa."
+- Cases reais do cliente (7, texto do cliente) no início da página clientes.html (#casos), com ícone por segmento; menu "Clientes" virou "Cases"; destaque de 3 cases na home (40%, 30%, 70%).
