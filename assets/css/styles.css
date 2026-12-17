@@ -1803,3 +1803,5 @@ main h2:not(.f-title):not(.sr-only){font-size:clamp(1.625rem,1.2rem + 1.6vw,2.5r
 @media(max-width:640px){.cc-track{grid-auto-columns:86%;gap:12px}.cc-card{padding:20px 18px 22px}.cc-nav{justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){.cc-track{scroll-behavior:auto}.cc-btn,.cc-dots span{transition:none}}
 .cc,.home-cases,.cc-track{min-width:0;max-width:100%}.cc-track{scroll-padding-left:2px}
+.proof-lean .proof-grid{grid-template-columns:1fr}.proof-lean .proof-quote{max-width:860px}
+@media (max-width:640px){.feat-phones{grid-template-columns:repeat(2,1fr);gap:10px}.feat-phone .ph{padding:10px}.feat-phone .tx{padding:12px 12px 14px}.feat-phone h3{font-size:.95rem}}
