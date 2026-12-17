@@ -1,0 +1,7 @@
+*.md
+*.txt
+!robots.txt
+tests/
+assets/img/institutional/originals/
+_headers
+integracoes/
