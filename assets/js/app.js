@@ -13,26 +13,6 @@ const BASE = window.ATLYS_BASE || "";
   };
   const SEC = window.AtlysSecurity || null;
   document.addEventListener("DOMContentLoaded", () => {
-    const intro = $("#intro");
-    if (intro) {
-      let seen = false;
-      try {
-        seen = sessionStorage.getItem("atlys-intro");
-      } catch (e) {
-      }
-      if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        intro.remove();
-      } else {
-        setTimeout(() => {
-          intro.classList.add("done");
-          setTimeout(() => intro.remove(), 600);
-        }, 1500);
-        try {
-          sessionStorage.setItem("atlys-intro", "1");
-        } catch (e) {
-        }
-      }
-    }
     const menu = $("#menuBtn"), mob = $("#mobileMenu");
     if (menu && mob) {
       const setMob = (o) => {
