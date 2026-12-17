@@ -1877,3 +1877,6 @@ body:has(.mobile-menu.open) .chat-btn{opacity:0!important;pointer-events:none!im
 .header-inner .lang-toggle~.menu-btn{margin-left:0}
 @media(min-width:1001px){.header-inner .nav{margin-left:auto}.header-inner .lang-toggle{margin-left:0;order:3}}
 @media (prefers-reduced-motion:reduce){.lang-toggle .lt-knob{transition:none}}
+.about-media img:first-child{object-position:64% 40%}.about-media img:last-child{object-position:58% 30%}
+.team-grid-2{grid-template-columns:1fr 1fr}.team-card.tc-text{grid-template-columns:1fr}.team-card.tc-text .copy{align-self:start}
+@media(max-width:760px){.team-grid-2{grid-template-columns:1fr}}
