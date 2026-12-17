@@ -186,7 +186,7 @@ function updateCartUI() {
   list.innerHTML = Object.entries(cart).map(([id, q]) => {
     const p = prod(id);
     if (!p) return "";
-    return `<div class="cart-item" data-cart-id="${esc(id)}"><img src="${esc(mainChain(p)[0] || "assets/img/phones/unavailable.svg")}" data-chain="${esc(mainChain(p).slice(1).join(" "))}" alt="${esc(p.name)}" width="96" height="96" referrerpolicy="no-referrer"><div><h4>${esc(p.name)} ${esc(p.storage)}</h4><div class="qty"><button type="button" aria-label="Diminuir quantidade" data-qty="-1" data-id="${esc(id)}">−</button><strong>${q}</strong><button type="button" aria-label="Aumentar quantidade" data-qty="1" data-id="${esc(id)}">+</button></div></div><button class="remove" type="button" data-remove="${esc(id)}">Remover</button></div>`;
+    return `<div class="cart-item" data-cart-id="${esc(id)}"><img src="${esc(mainChain(p)[0] || "assets/img/phones/unavailable.svg")}" data-chain="${esc(mainChain(p).slice(1).join(" "))}" alt="${esc(p.name)}" width="96" height="96" referrerpolicy="no-referrer"><div><h4>${esc(p.name)} ${esc(p.storage)}</h4><div class="qty"><button type="button" aria-label="Diminuir quantidade" data-qty="-1" data-id="${esc(id)}">−</button><strong>${q}</strong><button type="button" aria-label="Aumentar quantidade" data-qty="1" data-id="${esc(id)}">+</button></div></div><button class="remove" type="button" data-remove="${esc(id)}" aria-label="Remover (segure para confirmar)"><span class="rm-label">Remover</span><span class="rm-hint" aria-hidden="true">Segure para remover</span></button></div>`;
   }).join("");
   list.querySelectorAll("img").forEach((img) => img.addEventListener("error", () => markImageFailure(img, img.alt || "aparelho")));
 }
@@ -377,7 +377,11 @@ document.addEventListener("click", (e) => {
   }
   const rem = e.target.closest("[data-remove]");
   if (rem) {
-    removeItem(rem.dataset.remove);
+    if (e.detail === 0) removeItem(rem.dataset.remove);
+    else if (!rem.classList.contains("is-holding")) {
+      rem.classList.add("show-hint");
+      setTimeout(() => rem.classList.remove("show-hint"), 1600);
+    }
     return;
   }
   const act = e.target.closest("[data-store-action]");
@@ -476,5 +480,34 @@ document.addEventListener("DOMContentLoaded", () => {
       sel.length = 0;
       sync();
     }
+  });
+})();
+
+(function() {
+  const HOLD = matchMedia("(prefers-reduced-motion: reduce)").matches ? 450 : 650;
+  let timer = 0, btn = null;
+  const stop = () => {
+    clearTimeout(timer);
+    if (btn) btn.classList.remove("is-holding");
+    btn = null;
+  };
+  document.addEventListener("pointerdown", (e) => {
+    const b = e.target.closest(".cart-item .remove[data-remove]");
+    if (!b || e.button > 0) return;
+    stop();
+    btn = b;
+    b.classList.remove("show-hint");
+    b.classList.add("is-holding");
+    timer = setTimeout(() => {
+      const id = b.dataset.remove;
+      stop();
+      removeItem(id);
+    }, HOLD);
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach((t) => document.addEventListener(t, (e) => {
+    if (btn && (t !== "pointerleave" || e.target === btn)) stop();
+  }, true));
+  document.addEventListener("contextmenu", (e) => {
+    if (e.target.closest(".cart-item .remove")) e.preventDefault();
   });
 })();

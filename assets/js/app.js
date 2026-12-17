@@ -16,7 +16,12 @@ const BASE = window.ATLYS_BASE || "";
     const menu = $("#menuBtn"), mob = $("#mobileMenu");
     if (menu && mob) {
       const setMob = (o) => {
-        mob.classList.toggle("open", o);
+        clearTimeout(mob.__t);
+        mob.classList.remove("closing");
+        if (!o && mob.classList.contains("open") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          mob.classList.add("closing");
+          mob.__t = setTimeout(() => mob.classList.remove("open", "closing"), 180);
+        } else mob.classList.toggle("open", o);
         menu.setAttribute("aria-expanded", String(o));
         menu.setAttribute("aria-label", o ? "Fechar menu" : "Abrir menu");
       };
@@ -109,6 +114,38 @@ const BASE = window.ATLYS_BASE || "";
       }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
       items.forEach((el) => io.observe(el));
     } else items.forEach((el) => el.classList.add("in"));
+    const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const sendBtn = (form) => [...form.querySelectorAll('button[type="submit"]')].find((b) => b.offsetParent) || form.querySelector('button[type="submit"]');
+    const btnState = (form, state) => {
+      const b = sendBtn(form);
+      if (!b) return;
+      if (!b.__label) {
+        b.__label = b.innerHTML;
+        const bar = document.createElement("span");
+        bar.className = "btn-bar";
+        bar.setAttribute("aria-hidden", "true");
+        b.append(bar);
+      }
+      b.classList.remove("is-sending", "is-sent");
+      if (state === "idle") {
+        b.innerHTML = b.__label;
+        b.__label = null;
+        b.disabled = false;
+        return;
+      }
+      b.classList.add("is-sending");
+      b.disabled = true;
+      setTimeout(() => {
+        b.classList.remove("is-sending");
+        b.classList.add("is-sent");
+        b.textContent = T("Enviado ✓", "Sent ✓");
+        b.disabled = false;
+        const reset = () => {
+          if (b.classList.contains("is-sent")) btnState(form, "idle");
+        };
+        form.addEventListener("input", reset, { once: true });
+      }, RM ? 0 : 320);
+    };
     $$("form[data-whatsapp]").forEach((form) => {
       SEC?.setupForm(form);
       form.addEventListener("submit", (e) => {
@@ -145,12 +182,14 @@ const BASE = window.ATLYS_BASE || "";
         const LEAD = window.ATLYS_LEAD;
         if (LEAD) LEAD.log(entries);
         if (LEAD && LEAD.emailOn()) {
+          btnState(form, "sent");
           LEAD.send(entries, waUrl, feedback);
           return;
         }
         feedback.textContent = T("Dados validados. Abrindo o WhatsApp para concluir o contato…", "Details confirmed. Opening WhatsApp to complete your request…");
         feedback.dataset.state = "success";
         window.open(waUrl, "_blank", "noopener,noreferrer");
+        btnState(form, "sent");
       });
     });
     const cart = safeGet("atlys-cart", {});
