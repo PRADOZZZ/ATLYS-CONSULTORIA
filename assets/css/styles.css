@@ -1807,21 +1807,22 @@ main h2:not(.f-title):not(.sr-only){font-size:clamp(1.625rem,1.2rem + 1.6vw,2.5r
 @media (max-width:640px){.feat-phones{grid-template-columns:repeat(2,1fr);gap:10px}.feat-phone .ph{padding:10px}.feat-phone .tx{padding:12px 12px 14px}.feat-phone h3{font-size:.95rem}}
 
 .intro{display:none}
-.intro-on .intro{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;background:var(--navy3);animation:introOut .3s ease .9s forwards;cursor:pointer}
-.intro-logo{width:min(340px,64vw);height:auto;overflow:visible}
+.intro-on .intro{--ease:cubic-bezier(.65,0,.35,1);position:fixed;inset:0;z-index:5000;display:grid;place-items:center;background:var(--navy3);will-change:transform;animation:introLift .6s var(--ease) .7s forwards;cursor:pointer}
+.intro-logo{width:min(340px,64vw);height:auto;overflow:visible;animation:ilGroup 1.4s cubic-bezier(.22,1,.36,1) forwards}
 .intro-logo path{fill:#fff;opacity:0;transform-box:fill-box}
 .intro-logo .il-sw{fill:#0056d7}
 .intro-logo .il-sub{fill:rgba(255,255,255,.82)}
-.il-mount{transform-origin:50% 100%;animation:ilRise .5s cubic-bezier(.2,.7,.2,1) forwards}
-.il-sw1{animation:ilSlide .45s cubic-bezier(.2,.7,.2,1) .18s forwards}
-.il-sw2{animation:ilSlide .45s cubic-bezier(.2,.7,.2,1) .28s forwards}
-.il-word{animation:ilFade .4s ease-out .4s forwards}
-.il-sub{animation:ilFade .4s ease-out .52s forwards}
-.intro.is-out{animation:introOut .25s ease forwards}
-@keyframes ilRise{from{opacity:0;transform:translateY(18%) scaleY(.85)}to{opacity:1;transform:none}}
-@keyframes ilSlide{from{opacity:0;transform:translateX(-22%)}to{opacity:1;transform:none}}
-@keyframes ilFade{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
-@keyframes introOut{to{opacity:0;visibility:hidden}}
+.il-mount{transform-origin:50% 100%;animation:ilRise .7s cubic-bezier(.22,1,.36,1) forwards}
+.il-sw1{animation:ilSlide .7s cubic-bezier(.22,1,.36,1) .08s forwards}
+.il-sw2{animation:ilSlide .7s cubic-bezier(.22,1,.36,1) .14s forwards}
+.il-word{animation:ilFade .7s cubic-bezier(.22,1,.36,1) .2s forwards}
+.il-sub{animation:ilFade .7s cubic-bezier(.22,1,.36,1) .28s forwards}
+.intro.is-out{animation:introLift .35s var(--ease) forwards}
+@keyframes ilGroup{0%{transform:scale(.94)}60%{opacity:1;transform:none}100%{opacity:.6;transform:translateY(-14px)}}
+@keyframes ilRise{from{opacity:0;transform:translateY(10%)}to{opacity:1;transform:none}}
+@keyframes ilSlide{from{opacity:0;transform:translateX(-10%)}to{opacity:1;transform:none}}
+@keyframes ilFade{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes introLift{to{transform:translateY(-100%);visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.intro-on .intro{display:none}}
 
 .mobile-menu.open{transform-origin:calc(100% - 40px) 0;animation:mmIn .26s cubic-bezier(.2,.7,.2,1)}

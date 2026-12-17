@@ -11,7 +11,7 @@
   function close() {
     var el = document.getElementById("intro");
     if (el && !el.classList.contains("is-out")) el.classList.add("is-out");
-    setTimeout(finish, 260);
+    setTimeout(finish, 380);
   }
   function finish() {
     root.classList.remove("intro-on");
@@ -24,5 +24,5 @@
     el.addEventListener("click", close);
     el.addEventListener("touchstart", close, { passive: true });
   });
-  setTimeout(finish, 1250);
+  setTimeout(finish, 1350);
 })();
