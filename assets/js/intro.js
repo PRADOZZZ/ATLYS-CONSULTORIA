@@ -11,7 +11,7 @@
   function close() {
     var el = document.getElementById("intro");
     if (el && !el.classList.contains("is-out")) el.classList.add("is-out");
-    setTimeout(finish, 380);
+    setTimeout(finish, 270);
   }
   function finish() {
     root.classList.remove("intro-on");
@@ -21,8 +21,12 @@
   document.addEventListener("DOMContentLoaded", function () {
     var el = document.getElementById("intro");
     if (!el) return finish();
+    setTimeout(function () {
+      var g = el.querySelector("[filter]");
+      if (g) g.removeAttribute("filter");
+    }, 1340);
     el.addEventListener("click", close);
     el.addEventListener("touchstart", close, { passive: true });
   });
-  setTimeout(finish, 1350);
+  setTimeout(finish, 1800);
 })();

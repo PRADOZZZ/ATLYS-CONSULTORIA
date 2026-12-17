@@ -201,31 +201,31 @@ const BASE = window.ATLYS_BASE || "";
       const logos = [
         ["acciaio.webp", "ACCIAIO", "https://www.acciaio.com.br/"],
         ["alq.webp", "ALQ Beauty", "https://www.alqbeauty.com.br/"],
-        ["canal.webp", "Canal", ""],
+        ["canal.webp", "Canal Store", "https://www.canalstore.com.br/"],
         ["gcom.webp", "GCOM", "https://www.gcom.com.br/Cloud/Home/About.aspx"],
         ["images-tecnologia.webp", "Images", ""],
         ["interlub.webp", "Interlub", "https://interlub.com/pt/"],
-        ["logo-ibiza.webp", "Ibiza", ""],
+        ["logo-ibiza.webp", "Ibiza Group", "https://ibizagroup.com.br/"],
         ["logo-tumkus.webp", "Tumkus", "https://www.tumkus.com.br/"],
-        ["mamuth.webp", "Mamuth", ""],
+        ["mamuth.webp", "Mamuth", "https://www.mamuth.com.br/"],
         ["mavi.webp", "Mavi", ""],
-        ["monte-life.webp", "Monte Life", ""],
-        ["omega.webp", "Omega", ""],
+        ["monte-life.webp", "Monte Life", "https://montelife.com.br/"],
+        ["omega.webp", "Ômega Clinic", "https://omegaclinic.com.br/"],
         ["sinarmas.webp", "Sinarmas", ""],
         ["solupack.webp", "Solupack", "https://www.solupack.com.br/pt/"],
         ["vera-cruz.webp", "Vera Cruz", ""],
         ["vortex.webp", "Vortex", ""],
         ["logo-ams.webp", "AMS", ""],
-        ["logo-livre.webp", "Livre", ""],
+        ["logo-livre.webp", "Livre Aparelhos Auditivos", "https://livreouvir.com.br/"],
         ["logo-everton-35-anos.webp", "Everton", ""],
         ["logo-luporini.webp", "Luporini", "https://luporini.com.br/", "light"],
         ["logo-sodie.webp", "Sodiê Doces", "https://www.sodiedoces.com.br/"],
-        ["na-locadora.webp", "N.A Locadora", ""]
+        ["na-locadora.webp", "N.A Locadora", "https://nalocadora.com.br/"]
       ];
       track.innerHTML = [...logos, ...logos].map(
         ([file, name, url, tone]) => {
           const cls = "logo-card" + (tone === "light" ? " logo-light" : "");
-          return url ? `<a class="${cls}" href="${url}" target="_blank" rel="noopener" aria-label="Abrir site de ${name}"><img src="${BASE}assets/img/clients/${file}" alt="${name}" decoding="async"></a>` : `<div class="${cls}" aria-label="${name}"><img src="${BASE}assets/img/clients/${file}" alt="${name}" decoding="async"></div>`;
+          return url ? `<a class="${cls}" href="${url}" target="_blank" rel="noopener" aria-label="${T("Abrir site de", "Visit")} ${name}"><img src="${BASE}assets/img/clients/${file}" alt="${name}" decoding="async"></a>` : `<div class="${cls}" aria-label="${name}"><img src="${BASE}assets/img/clients/${file}" alt="${name}" decoding="async"></div>`;
         }
       ).join("");
       [...track.children].slice(logos.length).forEach((el) => {
@@ -376,3 +376,18 @@ const BASE = window.ATLYS_BASE || "";
     }
   }
 })();
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest(".lang-toggle");
+  if (!t || e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;
+  e.preventDefault();
+  t.setAttribute("aria-checked", t.getAttribute("aria-checked") === "true" ? "false" : "true");
+  setTimeout(() => location.href = t.href, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 200);
+});
+document.addEventListener("keydown", (e) => {
+  const t = e.target.closest && e.target.closest(".lang-toggle");
+  if (t && e.key === " ") {
+    e.preventDefault();
+    t.click();
+  }
+});

@@ -55,7 +55,8 @@
     if (mm) {
       const b = el("button", { type: "button", class: "mm-callback", "data-callback": "" }, T("Me ligue", "Call me"));
       const wa = mm.querySelector(".btn.primary");
-      mm.insertBefore(b, wa || null);
+      if (wa) wa.before(b);
+      else mm.append(b);
     }
   }
   const STEPS = {

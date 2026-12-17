@@ -7,7 +7,7 @@ window.ATLYS_CONFIG = {
   phoneLabel: "(11) 3791-1433",
   email: "atendimento@atlysconsultoria.com.br",
   social: { instagram: "", linkedin: "", facebook: "" },
-  googleReviewsUrl: "",
+  googleReviewsUrl: "https://share.google/MMRF924SKpX8qRXIO",
   googleMapEmbedUrl: "",
   // Envio de formulários (Formspree ou Web3Forms) e planilha (Apps Script)
   leadEndpoint: "",
@@ -69,7 +69,7 @@ window.ATLYS_CONFIG = {
     });
   };
   const applySchema = () => {
-    if (!(C.googleReviewsUrl && okUrl(C.googleReviewsUrl, ["google.com", "g.page", "goo.gl", "maps.app.goo.gl"]))) return;
+    if (!(C.googleReviewsUrl && okUrl(C.googleReviewsUrl, ["google.com", "g.page", "goo.gl", "maps.app.goo.gl", "share.google"]))) return;
     document.querySelectorAll('script[type="application/ld+json"]').forEach((sc) => {
       try {
         const d = JSON.parse(sc.textContent);
@@ -114,7 +114,7 @@ window.ATLYS_CONFIG = {
     applyContact();
     applySchema();
     applyDpo();
-    if (C.googleReviewsUrl && okUrl(C.googleReviewsUrl, ["google.com", "g.page", "goo.gl", "maps.app.goo.gl"])) document.querySelectorAll("[data-google-reviews]").forEach((a) => a.href = C.googleReviewsUrl);
+    if (C.googleReviewsUrl && okUrl(C.googleReviewsUrl, ["google.com", "g.page", "goo.gl", "maps.app.goo.gl", "share.google"])) document.querySelectorAll("[data-google-reviews]").forEach((a) => a.href = C.googleReviewsUrl);
     if (C.googleMapEmbedUrl && okUrl(C.googleMapEmbedUrl, ["google.com"])) document.querySelectorAll("iframe[data-google-map]").forEach((f) => f.src = C.googleMapEmbedUrl);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
