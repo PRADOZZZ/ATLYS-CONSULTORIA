@@ -76,5 +76,12 @@
       "source": "/health",
       "destination": "/health.json"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/politica-de-cookies.html",
+      "destination": "/politica-de-navegacao.html",
+      "permanent": true
+    }
   ]
 }

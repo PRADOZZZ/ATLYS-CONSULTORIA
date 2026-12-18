@@ -5,3 +5,5 @@ tests/
 assets/img/institutional/originals/
 _headers
 integracoes/
+deploy/
+.github/
