@@ -1894,3 +1894,17 @@ body:has(.mobile-menu.open) .chat-btn{opacity:0!important;pointer-events:none!im
 @media(max-width:560px){.cf-grid.cf-grid-4{grid-template-columns:1fr}}
 @media(min-width:1101px){.svc-grid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:981px) and (max-width:1100px){.svc-grid{grid-template-columns:1fr 1fr}}
+.rv{margin-top:clamp(40px,6vw,72px)}
+.rv-plain{margin-top:clamp(32px,5vw,56px)}
+.rv-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin-bottom:22px}
+.rv-head h2{font-size:clamp(1.4rem,2.4vw,1.9rem);margin:0}
+.rv-head .link-arrow{margin-left:auto}
+.rv-note{font-size:.85rem;color:var(--muted);margin:0 0 14px}
+.rv-head .rv-note{margin:0}
+.rv-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(28px,4vw,56px);border-top:1px solid var(--line)}
+.rv-item{display:none;padding:24px 0 8px}
+html:not([data-rv]) .rv-item.s0,[data-rv="0"] .rv-item.s0,[data-rv="1"] .rv-item.s1,[data-rv="2"] .rv-item.s2,[data-rv="3"] .rv-item.s3,[data-rv="4"] .rv-item.s4{display:block}
+.rv-stars{color:#d9a21b;letter-spacing:2px;font-size:.9rem}
+.rv-item blockquote{margin:10px 0 14px}.rv-item blockquote p{margin:0;color:var(--ink,#1c2533);line-height:1.6}
+.rv-name{font-weight:600;font-size:.92rem;color:var(--navy)}
+@media(max-width:820px){.rv-list{grid-template-columns:1fr}.rv-item{padding:20px 0;border-bottom:1px solid var(--line)}}
